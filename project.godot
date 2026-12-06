@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="mfg-jam"
-run/main_scene="uid://igfxeda8jehi"
+run/main_scene="uid://bjd6w1gj88pwu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Gamemgr="*uid://c50gj8d3tnw2t"
 
 [display]
 
