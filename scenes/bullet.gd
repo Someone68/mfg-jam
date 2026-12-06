@@ -21,9 +21,9 @@ var color := Color("#FFF")
 var faded := Color("#FFF", 0)
 
 func draw_tracer(pos: Vector2, dir: Vector2, length: float, traveled: float):
-	var len = min(length, traveled)
+	var leng = min(length, traveled)
 	var head = pos.round()
-	var tail = head - (dir.normalized() * len).round()
+	var tail = head - (dir.normalized() * leng).round()
 	var pts = bresenham(head, tail)
 	for i in pts.size():
 		var t = float(i) / max(pts.size() - 1, 1)
