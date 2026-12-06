@@ -9,4 +9,4 @@
 position = Vector2(99, 78)
 
 [node name="TestWall" parent="." unique_id=1576277550 instance=ExtResource("2_0wfyh")]
-position = Vector2(72, 68)
+position = Vector2(141, 87)
