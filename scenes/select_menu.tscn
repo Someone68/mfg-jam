@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bstqq6wweab3h"]
+
+[ext_resource type="Script" uid="uid://bg5mj5qaddgd" path="res://scripts/select_menu.gd" id="1_jsvjb"]
+
+[node name="SelectMenu" type="BoxContainer" unique_id=1682074505]
+vertical = true
+script = ExtResource("1_jsvjb")
+metadata/_custom_type_script = "uid://bg5mj5qaddgd"
