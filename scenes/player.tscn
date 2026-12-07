@@ -31,5 +31,5 @@ position = Vector2(0, -8)
 [node name="Camera" parent="." unique_id=475856442 instance=ExtResource("5_qlg0r")]
 position = Vector2(0, -8)
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
+position_smoothing_speed = 7.0
 SHAKE_DECAY_RATE = 15.0
