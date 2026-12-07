@@ -2,12 +2,9 @@ extends Camera2D
 # not ai: copied from some website lmao
 
 # How quickly to move through the noise
-@export var NOISE_SHAKE_SPEED: float = 12.0
-# Noise returns values in the range (-1, 1)
-# So this is how much to multiply the returned value by
-@export var NOISE_SHAKE_STRENGTH: float = 5.0
+@export var noise_shake_speed: float = 12.0
 # Multiplier for lerping the shake strength to zero
-@export var SHAKE_DECAY_RATE: float = 15.0
+@export var shake_decay_rate: float = 15.0
 
 @onready var rand = RandomNumberGenerator.new()
 @onready var noise = FastNoiseLite.new()
@@ -25,17 +22,21 @@ func _ready() -> void:
 	# Period affects how quickly the noise changes values
 	noise.frequency = 0.5
 
-func apply_noise_shake() -> void:
-	shake_strength = NOISE_SHAKE_STRENGTH
+func apply_noise_shake(noise_strength := 5.0, noise_speed := 12.0, shake_decay := 15.0):
+	shake_strength = max(noise_strength, shake_strength)
+	noise_shake_speed = max(noise_shake_speed, noise_speed)
+	shake_decay_rate = max(shake_decay_rate, shake_decay)
 
 func _process(delta: float) -> void:
 	# Fade out the intensity over time
-	shake_strength = lerpf(shake_strength, 0.0, SHAKE_DECAY_RATE * delta)
-
+	shake_strength = lerpf(shake_strength, 0.0, shake_decay_rate * delta)
+	
+	var mouse_offset = get_viewport().get_mouse_position() - get_viewport().get_visible_rect().size / 2
+	self.position = mouse_offset.limit_length(50) * 0.5
 	self.offset = get_noise_offset(delta)
 
 func get_noise_offset(delta: float) -> Vector2:
-	noise_i += delta * NOISE_SHAKE_SPEED
+	noise_i += delta * noise_shake_speed
 	# Set the x values of each call to 'get_noise_2d' to a different value
 	# so that our x and y vectors will be reading from unrelated areas of noise
 	return Vector2(
