@@ -24,6 +24,7 @@ func shoot():
 	var b = bullet.instantiate()
 	b.global_position = from
 	b.velocity = d.normalized() * bullet_spd
+	$Camera.apply_noise_shake()
 	get_tree().current_scene.add_child(b)
 
 # Called every frame. 'delta' is the elapsed time since the previoudws frame.

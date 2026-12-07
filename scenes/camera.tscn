@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0jvsnf24tvqv"]
+
+[ext_resource type="Script" uid="uid://btm0qdbyt1d28" path="res://scripts/camera.gd" id="1_cvpoc"]
+
+[node name="Camera" type="Camera2D" unique_id=475856442]
+script = ExtResource("1_cvpoc")
+RANDOM_SHAKE_STRENGTH = null
+SHAKE_DECAY_RATE = null
