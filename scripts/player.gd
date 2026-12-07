@@ -10,7 +10,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	dir = (get_global_mouse_position() - global_position).normalized()
 
-
 # Called every frame. 'delta' is the elapsed time since the previoudws frame.
 func _physics_process(_delta: float) -> void:
 	var input_direction = Input.get_vector("left", "right", "up", "down")
