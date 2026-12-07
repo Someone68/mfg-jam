@@ -26,7 +26,7 @@ alignment = 2
 layout_mode = 2
 size_flags_horizontal = 8
 offset_transform_enabled = true
-offset_transform_position = Vector2(-4, -4)
+offset_transform_position = Vector2(-4, -2)
 theme = ExtResource("1_ahhtf")
 theme_override_constants/separation = 0
 alignment = 2
@@ -51,9 +51,11 @@ vertical_alignment = 2
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=1408130323]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, -1)
 fill_mode = 1
 nine_patch_stretch = true
 stretch_margin_top = 1
+stretch_margin_bottom = 2
 texture_under = ExtResource("3_6fi6k")
-texture_over = ExtResource("3_6fi6k")
 texture_progress = ExtResource("3_5ysmq")
