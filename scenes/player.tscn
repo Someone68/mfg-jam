@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://djbbmgcxv512k" path="res://sprites/player-placeholder.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://xgojviqecmg" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://cbhl5f4slhy0o" path="res://scenes/bullet.tscn" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://hueq7n4yonlq" path="res://scenes/gun.tscn" id="4_dqkch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eln1"]
 size = Vector2(12, 6)
@@ -19,3 +20,6 @@ texture = ExtResource("1_3vyb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539359538]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_1eln1")
+
+[node name="Gun" parent="." unique_id=1441972251 instance=ExtResource("4_dqkch")]
+position = Vector2(0, -8)
