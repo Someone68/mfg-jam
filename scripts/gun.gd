@@ -1,9 +1,19 @@
+class_name Gun
 extends Node2D
 @onready var gun: AnimatedSprite2D = $GunSprite
-
+@export var bullet : PackedScene
+@export var bullet_spd := 450.0
+@export var fire_delay := 0.15
 @export var bullet_speed := 300.0
+@export var semi_auto := false
+@export var magazine_size := 12
+@export var reload_time := 1.5
+var reloading := false
+var ammo := magazine_size
 var aim_dir := Vector2.RIGHT
 var aiming_left := false
+var firing_timer := 0.0
+var reload_timer := 0.0
 const STEPS = 16
 
 const GRIP := Vector2(7, 14)
@@ -15,7 +25,6 @@ const MUZZLE_PX := [
 	Vector2(4, 3),   # 90°
 ]
 
-
 func _ready():
 	gun.animation = "aim"
 	gun.centered = false
@@ -23,7 +32,10 @@ func _ready():
 	gun.position = Vector2.ZERO
 	gun.stop()
 
-func _process(_delta):
+func _process(delta: float) -> void:
+	firing_timer = max(0, firing_timer - delta)
+	reload_timer = max(0, reload_timer - delta)
+	if reload_timer == 0 and reloading: on_reload_finish()
 	var to_mouse = get_global_mouse_position() - global_position
 	if to_mouse != Vector2.ZERO:
 		aim_dir = to_mouse.normalized()
@@ -47,4 +59,29 @@ func _process(_delta):
 	
 	$GunSprite/Muzzle.position = MUZZLE_PX[gun.frame] - GRIP + Vector2(0.5, 0.5)
 
-	
+func reload():
+	if ammo == magazine_size or reloading: return
+	reload_timer = reload_time
+	reloading = true
+
+func shoot() -> bool:
+	if reloading or firing_timer > 0 or ammo <= 0: return false
+	var mouse = get_global_mouse_position()
+	var from = $GunSprite/Muzzle.global_position
+	var d = mouse - from
+	var pivot_d = mouse - global_position
+	if pivot_d.length() < (from - global_position).length() + 4:
+		d = pivot_d
+	if d == Vector2.ZERO:
+		return false
+	var b = bullet.instantiate()
+	b.global_position = from
+	b.velocity = d.normalized() * bullet_spd
+	get_tree().current_scene.add_child(b)
+	firing_timer = fire_delay
+	ammo -= 1
+	return true
+
+func on_reload_finish() -> void:
+	ammo = magazine_size
+	reloading = false

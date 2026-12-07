@@ -2,7 +2,7 @@ extends Camera2D
 # not ai: copied from some website lmao
 
 # How quickly to move through the noise
-@export var NOISE_SHAKE_SPEED: float = 20.0
+@export var NOISE_SHAKE_SPEED: float = 12.0
 # Noise returns values in the range (-1, 1)
 # So this is how much to multiply the returned value by
 @export var NOISE_SHAKE_STRENGTH: float = 5.0

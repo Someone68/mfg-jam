@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mjcqxf34a488" path="res://scripts/gun.gd" id="1_og67c"]
 [ext_resource type="Texture2D" uid="uid://dwle3yyxh4kr1" path="res://sprites/gun_placeholder.png" id="1_x77fm"]
+[ext_resource type="PackedScene" uid="uid://cbhl5f4slhy0o" path="res://scenes/bullet.tscn" id="2_gp1hk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_og67c"]
 atlas = ExtResource("1_x77fm")
@@ -48,6 +49,7 @@ animations = [{
 
 [node name="Gun" type="Node2D" unique_id=1441972251]
 script = ExtResource("1_og67c")
+bullet = ExtResource("2_gp1hk")
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="." unique_id=1592710020]
 position = Vector2(-8, -14)
