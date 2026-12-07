@@ -1,4 +1,4 @@
 extends Control
 
-func _on_button_pressed() -> void:
+func _on_panel_pressed() -> void:
 	Gamemgr.start()

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bjd6w1gj88pwu"]
 
-[ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://scenes/theme.tres" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://theme.tres" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://cboud8xnxmo3g" path="res://scripts/main_menu.gd" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://bo4tye7iv7pqv" path="res://scenes/ui_panel.tscn" id="3_bqqt6"]
 
 [node name="MainMenu" type="Control" unique_id=2100288782]
 layout_mode = 3
@@ -13,12 +14,19 @@ grow_vertical = 2
 theme = ExtResource("1_l6cm7")
 script = ExtResource("2_ekxnf")
 
-[node name="Button" type="Button" parent="." unique_id=874265276]
+[node name="Panel" parent="." unique_id=18388470 instance=ExtResource("3_bqqt6")]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 19.0
-offset_right = 289.0
-offset_bottom = 144.0
-text = "start (placeholder)"
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 45.0
+offset_top = 30.0
+offset_right = 257.0
+offset_bottom = 111.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "six seven"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel" to="." method="_on_panel_pressed"]
