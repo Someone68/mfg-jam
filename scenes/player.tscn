@@ -25,6 +25,7 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_1eln1")
 
 [node name="Gun" parent="." unique_id=1441972251 instance=ExtResource("4_dqkch")]
+z_index = 1
 position = Vector2(0, -8)
 
 [node name="Camera" parent="." unique_id=475856442 instance=ExtResource("5_qlg0r")]
