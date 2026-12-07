@@ -14,19 +14,12 @@ grow_vertical = 2
 theme = ExtResource("1_l6cm7")
 script = ExtResource("2_ekxnf")
 
-[node name="Panel" parent="." unique_id=18388470 instance=ExtResource("3_bqqt6")]
+[node name="PanelButton" parent="." unique_id=911609598 instance=ExtResource("3_bqqt6")]
 layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 45.0
-offset_top = 30.0
-offset_right = 257.0
-offset_bottom = 111.0
-grow_horizontal = 1
-grow_vertical = 1
-text = "six seven"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 51.0
+offset_top = 47.0
+offset_right = 254.0
+offset_bottom = 137.0
+text = "start"
 
-[connection signal="pressed" from="Panel" to="." method="_on_panel_pressed"]
+[connection signal="pressed" from="PanelButton" to="." method="_on_panel_button_pressed"]
