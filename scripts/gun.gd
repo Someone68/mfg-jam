@@ -5,7 +5,7 @@ extends Node2D
 @export var bullet_spd := 450.0
 @export var fire_delay := 0.15
 @export var bullet_speed := 300.0
-@export var semi_auto := false 
+@export var semi_auto := true 
 @export var magazine_size := 12
 @export var reload_time := 1.5
 var reloading := false
