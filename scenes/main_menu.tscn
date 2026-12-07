@@ -22,9 +22,9 @@ script = ExtResource("2_ekxnf")
 layout_mode = 2
 
 [node name="Start" parent="SelectMenu" unique_id=911609598 instance=ExtResource("3_bqqt6")]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 20
 text = "start"
 
 [connection signal="button_pressed" from="SelectMenu" to="." method="_on_select_menu_button_pressed"]

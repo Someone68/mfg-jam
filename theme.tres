@@ -1,3 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://c7fiibla6a2su"]
 
+[ext_resource type="FontFile" uid="uid://d3nrutd8o8qwu" path="res://fonts/Tiny5.ttf" id="1_e1x85"]
+
 [resource]
+default_font = ExtResource("1_e1x85")
