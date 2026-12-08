@@ -28,13 +28,14 @@ theme_override_font_sizes/font_size = 24
 text = "Options"
 
 [node name="SelectMenu" parent="VBoxContainer" unique_id=1682074505 instance=ExtResource("3_e6vpq")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Fullscreen" parent="VBoxContainer/SelectMenu" unique_id=858332409 instance=ExtResource("4_kv8mn")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "fullscreen"
+text = "fullscreen: off"
 
 [node name="Back" parent="VBoxContainer/SelectMenu" unique_id=1800551304 instance=ExtResource("4_kv8mn")]
 custom_minimum_size = Vector2(0, 30)
