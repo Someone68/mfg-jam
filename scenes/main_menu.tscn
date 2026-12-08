@@ -2,10 +2,22 @@
 
 [ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://theme.tres" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://cboud8xnxmo3g" path="res://scripts/main_menu.gd" id="2_ekxnf"]
-[ext_resource type="PackedScene" uid="uid://bo4tye7iv7pqv" path="res://scenes/ui_panel.tscn" id="3_bqqt6"]
+[ext_resource type="PackedScene" uid="uid://bkwpgscmmnwn2" path="res://scenes/options.tscn" id="3_8ln24"]
+[ext_resource type="PackedScene" uid="uid://bo4tye7iv7pqv" path="res://scenes/panel_button.tscn" id="3_bqqt6"]
 [ext_resource type="PackedScene" uid="uid://bstqq6wweab3h" path="res://scenes/select_menu.tscn" id="3_wu84c"]
 
-[node name="MainMenu" type="MarginContainer" unique_id=966787940]
+[node name="MainMenu" type="Control" unique_id=818437734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ekxnf")
+options_menu = ExtResource("3_8ln24")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=966787940]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,18 +25,37 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_l6cm7")
 theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 50
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 50
-script = ExtResource("2_ekxnf")
+theme_override_constants/margin_bottom = 20
 
-[node name="SelectMenu" parent="." unique_id=1682074505 instance=ExtResource("3_wu84c")]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1708419241]
 layout_mode = 2
 
-[node name="Start" parent="SelectMenu" unique_id=911609598 instance=ExtResource("3_bqqt6")]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=979704242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Some Title"
+
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=1682074505 instance=ExtResource("3_wu84c")]
+layout_mode = 2
+
+[node name="Start" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=911609598 instance=ExtResource("3_bqqt6")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 text = "start"
 
-[connection signal="button_pressed" from="SelectMenu" to="." method="_on_select_menu_button_pressed"]
+[node name="Options" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=858332409 instance=ExtResource("3_bqqt6")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "options"
+
+[node name="Quit" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=597941806 instance=ExtResource("3_bqqt6")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "quit"
+
+[connection signal="button_pressed" from="MarginContainer/VBoxContainer/SelectMenu" to="." method="_on_select_menu_button_pressed"]
