@@ -12,6 +12,7 @@ size = Vector2(12, 6)
 [node name="Player" type="CharacterBody2D" unique_id=1790052459]
 motion_mode = 1
 script = ExtResource("1_g2els")
+speed = 176
 
 [node name="HUD" parent="." unique_id=1885864821 node_paths=PackedStringArray("gun") instance=ExtResource("2_qlg0r")]
 gun = NodePath("../Gun")

@@ -1,0 +1,12 @@
+[gd_resource type="TileSet" format=3 uid="uid://c33xuye6xk76w"]
+
+[ext_resource type="Texture2D" uid="uid://c30j3rxi1glu" path="res://sprites/wall-placeholder.png" id="1_rqo3g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2cq8"]
+texture = ExtResource("1_rqo3g")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_b2cq8")

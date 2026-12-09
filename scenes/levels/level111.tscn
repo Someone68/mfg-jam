@@ -1,29 +1,31 @@
 [gd_scene format=4 uid="uid://blm1a47eyq7gt"]
 
 [ext_resource type="Texture2D" uid="uid://tt0pkwaljpqu" path="res://sprites/placeholder-tile.png" id="1_i3m80"]
-[ext_resource type="Texture2D" uid="uid://c30j3rxi1glu" path="res://sprites/wall-placeholder.png" id="2_b04up"]
+[ext_resource type="Script" uid="uid://dmhkcurc8baot" path="res://scripts/level.gd" id="1_qbenr"]
 [ext_resource type="PackedScene" uid="uid://ds1c0s47hxp7b" path="res://scenes/player.tscn" id="3_b04up"]
+[ext_resource type="PackedScene" uid="uid://d1j74yqx6j7t4" path="res://scenes/rooms/room2.tscn" id="3_vwlsr"]
+[ext_resource type="PackedScene" uid="uid://bp73ykx763k1" path="res://scenes/rooms/room3.tscn" id="4_16gvf"]
+[ext_resource type="TileSet" uid="uid://c33xuye6xk76w" path="res://misc/wall_tileset.tres" id="4_tjq4n"]
+[ext_resource type="PackedScene" uid="uid://cux7a0behlq2a" path="res://scenes/rooms/room4.tscn" id="5_78nqy"]
+[ext_resource type="PackedScene" uid="uid://b32aqh4sx48gk" path="res://scenes/rooms/room.tscn" id="5_tjq4n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bovvr"]
 texture = ExtResource("1_i3m80")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ftxyw"]
+custom_data_layer_0/name = "door"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = ""
+custom_data_layer_1/type = 0
 sources/0 = SubResource("TileSetAtlasSource_bovvr")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2cq8"]
-texture = ExtResource("2_b04up")
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSet" id="TileSet_1eln1"]
-physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_b2cq8")
-
 [node name="Level" type="Node2D" unique_id=1591916309]
+script = ExtResource("1_qbenr")
+rooms = Array[PackedScene]([ExtResource("5_tjq4n"), ExtResource("3_vwlsr"), ExtResource("4_16gvf"), ExtResource("5_78nqy")])
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=693467267]
-layer = -1
+layer = -2477
 
 [node name="ColorRect" type="ColorRect" parent="Background" unique_id=87487780]
 offset_right = 320.0
@@ -35,6 +37,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAA
 tile_set = SubResource("TileSet_ftxyw")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=413546233]
-tile_set = SubResource("TileSet_1eln1")
+z_index = 1
+tile_set = ExtResource("4_tjq4n")
 
 [node name="Player" parent="." unique_id=1790052459 instance=ExtResource("3_b04up")]
