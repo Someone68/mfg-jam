@@ -3,7 +3,8 @@ extends Control
 @export var options_menu: PackedScene
 
 func _ready() -> void:
-	Options.load_options()
+	pass
+	#Options.load_options()
 
 func _on_select_menu_button_pressed(button: PanelButton) -> void:
 	match button.name:

@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Gamemgr="*uid://c50gj8d3tnw2t"
-Options="*uid://ddm2cmm6akr1w"
 
 [display]
 
