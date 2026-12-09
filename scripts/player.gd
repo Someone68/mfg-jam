@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed = 80
+@export var speed = 110
 var dir = (get_global_mouse_position() - global_position).normalized()
 
 # Called when the node enters the scene tree for the first time.
