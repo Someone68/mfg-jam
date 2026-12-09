@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bo4tye7iv7pqv"]
 
 [ext_resource type="Texture2D" uid="uid://cqgxosd7b3a14" path="res://sprites/Item_slot_spritesheet.png" id="1_sv14y"]
-[ext_resource type="Script" uid="uid://c0auyvmgdrvqx" path="res://scripts/ui_panel.gd" id="2_d2vu8"]
+[ext_resource type="Script" uid="uid://c0auyvmgdrvqx" path="res://scripts/panel_button.gd" id="2_d2vu8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d2vu8"]
+resource_local_to_scene = true
 texture = ExtResource("1_sv14y")
 texture_margin_left = 13.0
 texture_margin_top = 13.0
@@ -24,7 +25,7 @@ vertical_alignment = 1
 script = ExtResource("2_d2vu8")
 metadata/_custom_type_script = "uid://c0auyvmgdrvqx"
 
-[node name="Panel" type="Panel" parent="." unique_id=18388470]
+[node name="Panel" type="Panel" parent="." unique_id=1151254570]
 z_index = -1
 layout_mode = 1
 anchors_preset = 15

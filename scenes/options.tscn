@@ -32,15 +32,19 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Fullscreen" parent="VBoxContainer/SelectMenu" unique_id=858332409 instance=ExtResource("4_kv8mn")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "fullscreen: off"
+vertical_axis_stretch = 1
+vertical_margin = 4
 
 [node name="Back" parent="VBoxContainer/SelectMenu" unique_id=1800551304 instance=ExtResource("4_kv8mn")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "back"
+vertical_axis_stretch = 1
+vertical_margin = 4
 
 [connection signal="button_pressed" from="VBoxContainer/SelectMenu" to="." method="_on_select_menu_button_pressed"]

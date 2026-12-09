@@ -41,21 +41,27 @@ text = "Some Title"
 layout_mode = 2
 
 [node name="Start" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=911609598 instance=ExtResource("3_bqqt6")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "start"
+vertical_axis_stretch = 1
+vertical_margin = 4
 
 [node name="Options" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=858332409 instance=ExtResource("3_bqqt6")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "options"
+vertical_axis_stretch = 1
+vertical_margin = 4
 
 [node name="Quit" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=597941806 instance=ExtResource("3_bqqt6")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "quit"
+vertical_axis_stretch = 1
+vertical_margin = 4
 
 [connection signal="button_pressed" from="MarginContainer/VBoxContainer/SelectMenu" to="." method="_on_select_menu_button_pressed"]
