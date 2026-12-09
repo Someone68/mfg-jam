@@ -3,7 +3,7 @@
 class_name Level extends Node2D
 @export var map_size := Vector2i(96, 96)
 @export var corridor_size := 2
-@export var rooms : Array[PackedScene]
+@export var rooms : Array[RoomEntry]
 @export var floor_source := 0
 @export var floor_atlas := Vector2i(0, 0)
 @export var min_leaf := 16
@@ -11,16 +11,57 @@ class_name Level extends Node2D
 @export var leaf_padding := 1
 @export var wall_source := 0
 @export var wall_atlas := Vector2i(0, 0)
+@export var player: PackedScene
+@onready var floor_layer: TileMapLayer = $Floor
+@onready var walls_layer: TileMapLayer = $Walls
+var room_sizes := {}
+var counts := {}
+var spawn_index := -1
+var exit_index := -1
 var corridor_cells := {}  # Vector2i -> true
 var room_data: Array[Dictionary] = []
 var astar := AStarGrid2D.new()
 var placed : Array[Rect2i] = []
+var connected_all_rooms := true
 
 class BSPSplit:
 	var rect: Rect2i
 	var left: BSPSplit
 	var right: BSPSplit
 	var room_index := -1
+
+func init_size() -> void:
+	for e in rooms:
+		var r := e.scene.instantiate() as Room
+		r.init()
+		room_sizes[e] = r.size
+		r.free()
+
+func init_astar() -> void:
+	astar.region = Rect2i(Vector2i.ZERO, map_size)
+	astar.cell_size = Vector2.ONE
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
+	astar.update()
+	for x in map_size.x:
+		for y in map_size.y:
+			var c := Vector2i(x, y)
+			astar.set_point_solid(c, not corridor_fits(c))
+
+func astar_shape(i: int, j: int) -> Dictionary:
+	var best := {}
+	for ea in room_data[i].exits:
+		var a := exit_start(ea)
+		if not astar.is_in_boundsv(a) or astar.is_point_solid(a):
+			continue
+		for eb in room_data[j].exits:
+			var b := exit_start(eb)
+			if not astar.is_in_boundsv(b) or astar.is_point_solid(b):
+				continue
+			var path := astar.get_id_path(a, b)
+			if not path.is_empty() and (best.is_empty() or path.size() < best.path.size()):
+				best = {"path": path, "a": ea, "b": eb}
+	return best
 
 func split(node: BSPSplit, depth: int) -> void:
 	if depth >= max_depth:
@@ -49,24 +90,138 @@ func split(node: BSPSplit, depth: int) -> void:
 	split(node.left, depth + 1)
 	split(node.right, depth + 1)
 
-func place_rooms(node: BSPSplit) -> void:
-	if node.left:
-		place_rooms(node.left)
-		place_rooms(node.right)
-		return
-	var inner := node.rect.grow(-leaf_padding)
-	var scenes := rooms.duplicate()
-	scenes.shuffle()
-	for scene in scenes:
-		var room := scene.instantiate() as Room
-		room.init()
-		if room.size.x > inner.size.x or room.size.y > inner.size.y:
-			room.free()
+func place_rooms(root: BSPSplit) -> void:
+	var leaves: Array[BSPSplit] = []
+	get_leaves_recursive(root, leaves)
+	leaves.shuffle()
+	counts.clear()
+	for entry in rooms:
+		counts[entry] = 0
+
+	var required: Array[RoomEntry] = []
+	for entry in rooms:
+		for i in entry.min_count:
+			required.append(entry)
+	var spawn_e := find_role(RoomEntry.RoomType.SPAWN)
+	var exit_e := find_role(RoomEntry.RoomType.EXIT)
+	if spawn_e and exit_e:
+		var pair := farthest_leaves(leaves, spawn_e, exit_e)
+		if pair.is_empty():
+			push_error("cant spawn the spawn and exit room")
+		else:
+			place_in_leaf(spawn_e, pair[0])
+			place_in_leaf(exit_e, pair[1])
+			spawn_index = pair[0].room_index
+			exit_index = pair[1].room_index
+			leaves.erase(pair[0])
+			leaves.erase(pair[1])
+	else:
+		push_error("no spawn or exit")
+	required.sort_custom(func(a, b): return area(a) > area(b))
+	for entry in rooms:
+		if entry.type != RoomEntry.RoomType.NORMAL:
 			continue
-		var pos := Vector2i(rand_step(inner.position.x, inner.end.x - room.size.x), rand_step(inner.position.y, inner.end.y - room.size.y))
-		spawn_room(room, pos)
-		node.room_index = room_data.size() - 1
+		for i in entry.min_count:
+			required.append(entry)
+	for entry in required:
+		var leaf := pick_leaf(leaves, entry)
+		if leaf == null:
+			continue
+		place_in_leaf(entry, leaf)
+		leaves.erase(leaf)
+
+	for leaf in leaves:
+		var entry := pick_weighted(leaf)
+		if entry:
+			place_in_leaf(entry, leaf)
+
+func pick_leaf(leaves: Array[BSPSplit], entry: RoomEntry) -> BSPSplit:
+	var best: BSPSplit = null
+	for leaf in leaves:
+		if fits(entry, leaf) and (best == null or leaf.rect.get_area() < best.rect.get_area()):
+			best = leaf
+	return best
+
+func area(entry: RoomEntry) -> int:
+	var size: Vector2i = room_sizes[entry]
+	return size.x * size.y
+
+func fits(entry: RoomEntry, leaf: BSPSplit) -> bool:
+	var inner := leaf.rect.grow(-leaf_padding)
+	var size: Vector2i = room_sizes[entry]
+	return size.x <= inner.size.x and size.y <= inner.size.y
+
+func pick_weighted(leaf: BSPSplit) -> RoomEntry:
+	var pool: Array[RoomEntry] = []
+	var total := 0.0
+	for en in rooms:
+		if en.type == RoomEntry.RoomType.SPAWN or en.type == RoomEntry.RoomType.EXIT:
+			continue
+		if en.weight <= 0.0:
+			continue
+		if en.max_count >= 0 and counts[en] >= en.max_count:
+			continue
+		if not fits(en, leaf):
+			continue
+		pool.append(en)
+		total += en.weight
+	if pool.is_empty():
+		return null
+	var rnd := randf() * total
+	for entry in pool:
+		rnd -= entry.weight
+		if rnd <= 0.0:
+			return entry
+	return pool.back()
+
+func place_in_leaf(entry: RoomEntry, leaf: BSPSplit) -> void:
+	var inner := leaf.rect.grow(-leaf_padding)
+	var room := entry.scene.instantiate() as Room
+	room.init()
+	var pos := Vector2i(rand_step(inner.position.x, inner.end.x - room.size.x), rand_step(inner.position.y, inner.end.y - room.size.y))
+	spawn_room(room, pos)
+	leaf.room_index = room_data.size() - 1
+	room_data[leaf.room_index]["entry"] = entry
+	room_data[leaf.room_index]["node"] = room
+	counts[entry] += 1
+
+func find_role(role: RoomEntry.RoomType) -> RoomEntry:
+	for entry in rooms:
+		if entry.type == role:
+			return entry
+	return null
+
+func farthest_leaves(leaves: Array[BSPSplit], a: RoomEntry, b: RoomEntry) -> Array:
+	var best := -1.0
+	var out := []
+	for la in leaves:
+		if not fits(a, la):
+			continue
+		var ca := Vector2(la.rect.get_center())
+		for lb in leaves:
+			if lb == la or not fits(b, lb):
+				continue
+			var d := ca.distance_squared_to(Vector2(lb.rect.get_center()))
+			if d > best:
+				best = d
+				out = [la, lb]
+	return out
+
+func spawn_player() -> void:
+	if spawn_index == -1:
 		return
+	var room: Room = room_data[spawn_index].node
+	var marker := room.get_node("Spawn") as Marker2D
+	var _player := player.instantiate() as Node2D
+	add_child(_player)
+	_player.global_position = marker.global_position
+
+func get_leaves_recursive(node: BSPSplit, out: Array[BSPSplit]) -> void:
+	if node.left:
+		get_leaves_recursive(node.left, out)
+		get_leaves_recursive(node.right, out)
+	else:
+		out.append(node)
 
 func connect_tree(node: BSPSplit) -> Array:
 	if node.left == null:
@@ -87,14 +242,32 @@ func connect_groups(a: Array, b: Array) -> void:
 	pairs.sort_custom(func(p, q):
 		return room_center(p[0]).distance_squared_to(room_center(p[1])) \
 			< room_center(q[0]).distance_squared_to(room_center(q[1])))
-	for pr in pairs:
-		var path := l_shape(pr[0], pr[1])
-		if not path.is_empty():
-			paint_corridor(path)
-			return
+	for shape in [l_shape, astar_shape]:
+		for pr in pairs:
+			var res: Dictionary = shape.call(pr[0], pr[1])
+			if not res.is_empty():
+				paint_corridor(res.path)
+				res.a["used"] = true
+				res.b["used"] = true
+				connected_all_rooms = true
+				return
+	connected_all_rooms = false
 
-func l_shape(i: int, j: int) -> Array[Vector2i]:
-	var best: Array[Vector2i] = []
+func seal_unused_exits() -> void:
+	for r in room_data:
+		for ex in r.exits:
+			if ex.get("used", false):
+				continue
+			var d: Vector2i = ex.dir
+			# a corridor passing right outside the door counts as a connection
+			if corridor_cells.has(ex.pos + d):
+				continue
+			var perp := Vector2i(abs(d.y), abs(d.x))
+			for k in corridor_size:
+				walls_layer.set_cell(ex.pos + perp * k, wall_source, wall_atlas)
+
+func l_shape(i: int, j: int) -> Dictionary:
+	var best := {}
 	for ea in room_data[i].exits:
 		for eb in room_data[j].exits:
 			var a := exit_start(ea)
@@ -102,8 +275,8 @@ func l_shape(i: int, j: int) -> Array[Vector2i]:
 			var h_first: bool = ea.dir.x != 0
 			for order in [h_first, not h_first]:
 				var path := l_path(a, b, order)
-				if path_clear(path) and (best.is_empty() or path.size() < best.size()):
-					best = path
+				if path_clear(path) and (best.is_empty() or path.size() < best.path.size()):
+					best = {"path": path, "a": ea, "b": eb}
 	return best
 
 func rand_step(min_val: int, max_val: int, step: int = corridor_size) -> int:
@@ -143,14 +316,33 @@ func spawn_room(room: Room, pos: Vector2i) -> void:
 		exits.append({"pos": pos + d.pos, "dir": d.dir})
 	room_data.append({"rect": Rect2i(pos, room.size), "exits": exits})
 
+func clear_level() -> void:
+	for r in room_data:
+		r.node.queue_free()
+	room_data.clear()
+	corridor_cells.clear()
+	floor_layer.clear()
+	walls_layer.clear()
+	spawn_index = -1
+	exit_index = -1
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var root := BSPSplit.new()
-	root.rect = Rect2i(Vector2i.ZERO, map_size)
-	split(root, 0)
-	place_rooms(root)
-	connect_tree(root)
-	wall_corridors()
+	init_size()
+	for att in range(50):
+		var root := BSPSplit.new()
+		root.rect = Rect2i(Vector2i.ZERO, map_size)
+		split(root, 0)
+		place_rooms(root)
+		connect_tree(root)
+		if not connected_all_rooms or spawn_index == -1 or exit_index == -1:
+			clear_level()
+			continue
+		seal_unused_exits()
+		wall_corridors()
+		spawn_player()
+		return
+	return push_error("level gen cooked")
 
 # tbh i have no clue how this shit works lmao
 func l_path(a: Vector2i, b: Vector2i, horizontal_first: bool) -> Array[Vector2i]:
