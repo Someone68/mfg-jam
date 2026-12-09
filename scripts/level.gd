@@ -98,10 +98,6 @@ func place_rooms(root: BSPSplit) -> void:
 	for entry in rooms:
 		counts[entry] = 0
 
-	var required: Array[RoomEntry] = []
-	for entry in rooms:
-		for i in entry.min_count:
-			required.append(entry)
 	var spawn_e := find_role(RoomEntry.RoomType.SPAWN)
 	var exit_e := find_role(RoomEntry.RoomType.EXIT)
 	if spawn_e and exit_e:
@@ -117,12 +113,14 @@ func place_rooms(root: BSPSplit) -> void:
 			leaves.erase(pair[1])
 	else:
 		push_error("no spawn or exit")
-	required.sort_custom(func(a, b): return area(a) > area(b))
+
+	var required: Array[RoomEntry] = []
 	for entry in rooms:
 		if entry.type != RoomEntry.RoomType.NORMAL:
 			continue
 		for i in entry.min_count:
 			required.append(entry)
+	required.sort_custom(func(a, b): return area(a) > area(b))
 	for entry in required:
 		var leaf := pick_leaf(leaves, entry)
 		if leaf == null:
@@ -249,7 +247,6 @@ func connect_groups(a: Array, b: Array) -> void:
 				paint_corridor(res.path)
 				res.a["used"] = true
 				res.b["used"] = true
-				connected_all_rooms = true
 				return
 	connected_all_rooms = false
 
@@ -330,10 +327,12 @@ func clear_level() -> void:
 func _ready() -> void:
 	init_size()
 	for att in range(50):
+		connected_all_rooms = true
 		var root := BSPSplit.new()
 		root.rect = Rect2i(Vector2i.ZERO, map_size)
 		split(root, 0)
 		place_rooms(root)
+		init_astar()
 		connect_tree(root)
 		if not connected_all_rooms or spawn_index == -1 or exit_index == -1:
 			clear_level()
