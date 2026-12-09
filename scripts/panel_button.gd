@@ -21,7 +21,10 @@ enum AxisStretchMode {
 @export var vertical_margin: int = 0:
 	set(value):
 		vertical_margin = max(value, 0)
-		$".".custom_minimum_size.y = $".".get_minimum_size().y + vertical_margin if vertical_margin > 0 else 0
+		_update_margin.call_deferred()
+
+func _update_margin() -> void:
+	$".".custom_minimum_size.y = $".".get_minimum_size().y + vertical_margin if vertical_margin > 0 else 0
 
 func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("click"):
