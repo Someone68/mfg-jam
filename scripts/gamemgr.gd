@@ -38,7 +38,8 @@ func load_options() -> void:
 			push_error("ConfigFile load options from ", CONFIG_PATH, " failed wth error code ", str(result))
 		return
 	
-	DisplayServer.window_set_mode(cfg.get_value("Options", "fullscreen", false))
+	if cfg.get_value("Options", "fullscreen", false) == true:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func _is_fullscreened() -> bool:
 	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
