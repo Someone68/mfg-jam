@@ -38,8 +38,8 @@ func _draw():
 var color := Color("#FFF")
 var faded := Color("#FFF", 0)
 
-func draw_tracer(pos: Vector2, dir: Vector2, length: float, traveled: float):
-	var leng = min(length, traveled)
+func draw_tracer(pos: Vector2, dir: Vector2, length: float, traveled1: float):
+	var leng = min(length, traveled1)
 	var head = pos.round()
 	var tail = head - (dir.normalized() * leng).round()
 	var pts = bresenham(head, tail)

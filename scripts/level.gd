@@ -277,6 +277,7 @@ func l_shape(i: int, j: int) -> Dictionary:
 	return best
 
 func rand_step(min_val: int, max_val: int, step: int = corridor_size) -> int:
+	@warning_ignore("integer_division")
 	var count := (max_val - min_val) / step
 	return min_val + randi_range(0, count) * step
 

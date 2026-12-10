@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed = 110
-var dir = (get_global_mouse_position() - global_position).normalized()
+@onready var dir = (get_global_mouse_position() - global_position).normalized()
 
 func _process(_delta: float) -> void:
 	dir = (get_global_mouse_position() - global_position).normalized()
