@@ -55,7 +55,6 @@ func _process(delta: float) -> void:
 	else:
 		gun.frame = 4 + k
 		gun.rotation = PI / 2
-		z_index = -1 if k > 0 else 0
 	
 	$GunSprite/Muzzle.position = MUZZLE_PX[gun.frame] - GRIP + Vector2(0.5, 0.5)
 	
