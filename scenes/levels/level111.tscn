@@ -60,6 +60,7 @@ custom_data_layer_1/type = 0
 sources/0 = SubResource("TileSetAtlasSource_bovvr")
 
 [node name="Level" type="Node2D" unique_id=1591916309]
+y_sort_enabled = true
 script = ExtResource("1_qbenr")
 rooms = Array[ExtResource("2_tjq4n")]([SubResource("Resource_82voi"), SubResource("Resource_eigtv"), SubResource("Resource_vwlsr"), SubResource("Resource_16gvf"), SubResource("Resource_78nqy"), SubResource("Resource_qv21c")])
 player = ExtResource("3_b04up")
@@ -68,13 +69,16 @@ player = ExtResource("3_b04up")
 layer = -2477
 
 [node name="ColorRect" type="ColorRect" parent="Background" unique_id=87487780]
-offset_right = 320.0
-offset_bottom = 180.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.03529412, 0.039215688, 0.078431375, 1)
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1569155073]
 tile_set = SubResource("TileSet_ftxyw")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=413546233]
-z_index = 1
+y_sort_enabled = true
 tile_set = ExtResource("4_tjq4n")
