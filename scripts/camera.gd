@@ -21,6 +21,8 @@ func _ready() -> void:
 	noise.seed = rand.randi()
 	# Period affects how quickly the noise changes values
 	noise.frequency = 0.5
+	await get_tree().process_frame
+	reset_smoothing()
 
 func apply_noise_shake(noise_strength := 5.0, noise_speed := 12.0, shake_decay := 15.0):
 	shake_strength = max(noise_strength, shake_strength)
