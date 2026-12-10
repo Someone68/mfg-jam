@@ -58,6 +58,9 @@ func _process(delta: float) -> void:
 		z_index = -1 if k > 0 else 0
 	
 	$GunSprite/Muzzle.position = MUZZLE_PX[gun.frame] - GRIP + Vector2(0.5, 0.5)
+	
+	if ammo == 0:
+		reload()
 
 func reload():
 	if ammo == magazine_size or reloading: return
