@@ -34,7 +34,8 @@ func load_options() -> void:
 	var cfg := ConfigFile.new()
 	var result := cfg.load(CONFIG_PATH)
 	if result != OK:
-		push_error("ConfigFile load options from ", CONFIG_PATH, " failed wth error code ", str(result))
+		if result != Error.ERR_FILE_NOT_FOUND:
+			push_error("ConfigFile load options from ", CONFIG_PATH, " failed wth error code ", str(result))
 		return
 	
 	DisplayServer.window_set_mode(cfg.get_value("Options", "fullscreen", false))
