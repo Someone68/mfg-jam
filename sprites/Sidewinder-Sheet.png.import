@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpfcgpx0pputb"
-path="res://.godot/imported/Sidewinder.png-40b594944e7a846e7c997ab48034c2e0.ctex"
+uid="uid://ba5kc7gf6s4ql"
+path="res://.godot/imported/Sidewinder-Sheet.png-c66fb3ec7c1ccdb3bb8a1ab9bb3aea77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Sidewinder.png"
-dest_files=["res://.godot/imported/Sidewinder.png-40b594944e7a846e7c997ab48034c2e0.ctex"]
+source_file="res://sprites/Sidewinder-Sheet.png"
+dest_files=["res://.godot/imported/Sidewinder-Sheet.png-c66fb3ec7c1ccdb3bb8a1ab9bb3aea77.ctex"]
 
 [params]
 
