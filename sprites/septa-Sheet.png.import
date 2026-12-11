@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deb0nnw0ghgo4"
-path="res://.godot/imported/Septa.png-1e5204de468d6073c2217dba00d5d6fa.ctex"
+uid="uid://57p7uimac8ss"
+path="res://.godot/imported/septa-Sheet.png-b1744e53d84b2d84b1b6f0b278183f31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Septa.png"
-dest_files=["res://.godot/imported/Septa.png-1e5204de468d6073c2217dba00d5d6fa.ctex"]
+source_file="res://sprites/septa-Sheet.png"
+dest_files=["res://.godot/imported/septa-Sheet.png-b1744e53d84b2d84b1b6f0b278183f31.ctex"]
 
 [params]
 
