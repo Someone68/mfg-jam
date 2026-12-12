@@ -12,6 +12,7 @@ class_name Level extends Node2D
 @export var wall_source := 0
 @export var wall_atlas := Vector2i(0, 0)
 @export var player: PackedScene
+@export var enemy: PackedScene = preload("res://scenes/enemy.tscn")
 @onready var floor_layer: TileMapLayer = $Floor
 @onready var walls_layer: TileMapLayer = $Walls
 var room_sizes := {}
@@ -210,9 +211,34 @@ func spawn_player() -> void:
 		return
 	var room: Room = room_data[spawn_index].node
 	var marker := room.get_node("Spawn") as Marker2D
-	var _player := player.instantiate() as Node2D
+	var _player := player.instantiate() as Player
 	add_child(_player)
 	_player.global_position = marker.global_position
+
+func spawn_enemies(count: int) -> void:
+	var valid_rooms: Array[Dictionary] = []
+	for i in room_data.size():
+		if i != spawn_index and i != exit_index:
+			valid_rooms.append(room_data[i])
+	if valid_rooms.is_empty():
+		return
+	for i in range(count):
+		var _enemy := enemy.instantiate() as Enemy
+		add_child(_enemy)
+		_enemy.global_position = floor_layer.to_global(floor_layer.map_to_local(valid_rooms.pick_random()["rect"].get_center()))
+
+func add_nav_data() -> void:
+	var polygon := NavigationPolygon.new()
+	polygon.agent_radius = 10.0
+	polygon.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
+	var geo_data := NavigationMeshSourceGeometryData2D.new()
+	NavigationServer2D.parse_source_geometry_data(polygon, geo_data, self)
+	NavigationServer2D.bake_from_source_geometry_data(polygon, geo_data)
+	floor_layer.navigation_enabled = false
+	var region := NavigationRegion2D.new()
+	region.name = "Navigation"
+	region.navigation_polygon = polygon
+	add_child(region)
 
 func get_leaves_recursive(node: BSPSplit, out: Array[BSPSplit]) -> void:
 	if node.left:
@@ -340,7 +366,9 @@ func _ready() -> void:
 			continue
 		seal_unused_exits()
 		wall_corridors()
+		add_nav_data()
 		spawn_player()
+		spawn_enemies(10)
 		return
 	return push_error("level gen cooked")
 
