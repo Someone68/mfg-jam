@@ -1,11 +1,13 @@
 extends CharacterBody2D
 class_name Enemy
 
+@export var default_speed := 50
 @export var health := 100
 @export var damage := 25
 @onready var player := $"../Player" as Player
 @onready var nav := $NavigationAgent2D as NavigationAgent2D
 @onready var ray := $RayCast2D as RayCast2D
+var current_speed := default_speed
 
 func _ready() -> void:
 	ray.add_exception($Hitbox)
@@ -21,7 +23,7 @@ func _physics_process(_delta: float) -> void:
 			nav.target_position = player.global_position
 	if nav.is_navigation_finished():
 		return
-	velocity = - (global_position - nav.get_next_path_position()).normalized() * player.speed / 2
+	velocity = - (global_position - nav.get_next_path_position()).normalized() * current_speed
 	move_and_slide()
 
 func take_damage(damage_amt: int):

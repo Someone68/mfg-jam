@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cvhojnluyb0it" path="res://scripts/debug_layer.gd" id="1_tsu2q"]
 
 [node name="DebugLayer" type="CanvasLayer" unique_id=1513373728]
+process_mode = 3
 layer = 100
 script = ExtResource("1_tsu2q")
 
