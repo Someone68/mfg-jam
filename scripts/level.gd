@@ -335,8 +335,8 @@ func spawn_room(room: Room, pos: Vector2i) -> void:
 	var rect := rfloor.get_used_rect()
 	room.position = $Floor.map_to_local(pos) - rfloor.map_to_local(rect.position)
 	add_child(room)
-	rfloor.queue_free()
-	rwalls.queue_free()
+	rfloor.free()
+	rwalls.free()
 
 	var exits := []
 	for d in room.doors:
