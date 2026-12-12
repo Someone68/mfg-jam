@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ydjxttgdn3qd"]
+
+[ext_resource type="PackedScene" uid="uid://hueq7n4yonlq" path="res://scenes/guns/gun.tscn" id="1_1g4r1"]
+[ext_resource type="Texture2D" uid="uid://bln604bwsaa8w" path="res://sprites/septa-Sheet-hands.png" id="2_7nh8w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd4js"]
+atlas = ExtResource("2_7nh8w")
+region = Rect2(0, 0, 32, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b133"]
+atlas = ExtResource("2_7nh8w")
+region = Rect2(32, 0, 32, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haq8l"]
+atlas = ExtResource("2_7nh8w")
+region = Rect2(64, 0, 32, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmp1f"]
+atlas = ExtResource("2_7nh8w")
+region = Rect2(96, 0, 32, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oi81"]
+atlas = ExtResource("2_7nh8w")
+region = Rect2(128, 0, 32, 29)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xamng"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd4js")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b133")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haq8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmp1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oi81")
+}],
+"loop": 0,
+"name": &"aim",
+"speed": 0.0
+}]
+
+[node name="Gun" unique_id=1441972251 instance=ExtResource("1_1g4r1")]
+bullet_spd = 700.0
+
+[node name="GunSprite" parent="." index="0" unique_id=1592710020]
+sprite_frames = SubResource("SpriteFrames_xamng")
