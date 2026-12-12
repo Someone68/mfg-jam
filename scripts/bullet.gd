@@ -1,27 +1,31 @@
 extends Area2D
 
+var damage: int
 var lifetime := 4.0
 var velocity := Vector2.ZERO
 var traveled := 0.0
-@export var tracer_length := 20
+@export var tracer_length := 20.0
 @export_flags_2d_physics var wall_mask := 1
 var stopped := false
 
-func _physics_process(delta):
+func _physics_process(delta: float):
 	lifetime -= delta
 	if lifetime <= 0:
 		queue_free()
 		return
 
 	if not stopped:
-		var step = velocity * delta
-		var query = PhysicsRayQueryParameters2D.create(global_position, global_position + step, wall_mask)
-		query.collide_with_areas = false
+		var step := velocity * delta
+		var query := PhysicsRayQueryParameters2D.create(global_position, global_position + step, wall_mask)
+		query.exclude = [get_rid()]
+		query.collide_with_areas = true
 		query.hit_from_inside = true
-		var hit = get_world_2d().direct_space_state.intersect_ray(query)
+		var hit := get_world_2d().direct_space_state.intersect_ray(query)
 		if hit:
 			step = hit.position - global_position
 			stopped = true
+			if hit.collider.get_parent() is Enemy:
+				hit.collider.get_parent().take_damage(damage)
 		global_position += step
 		traveled += step.length()
 	else:

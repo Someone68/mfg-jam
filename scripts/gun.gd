@@ -8,6 +8,7 @@ extends Node2D
 @export var semi_auto := true 
 @export var magazine_size := 12
 @export var reload_time := 1.5
+@export var damage := 50
 var reloading := false
 var ammo := magazine_size
 var aim_dir := Vector2.RIGHT
@@ -79,6 +80,7 @@ func shoot() -> bool:
 	var b = bullet.instantiate()
 	b.global_position = from
 	b.velocity = d.normalized() * bullet_spd
+	b.damage = damage
 	get_tree().current_scene.add_child(b)
 	firing_timer = fire_delay
 	ammo -= 1
