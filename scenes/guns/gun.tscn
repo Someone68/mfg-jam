@@ -5,6 +5,7 @@
 
 [node name="Gun" type="Node2D" unique_id=1441972251]
 script = ExtResource("1_og67c")
+gun_name = "Placeholder Gun"
 bullet = ExtResource("2_gp1hk")
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="." unique_id=1592710020]

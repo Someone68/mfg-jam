@@ -35,7 +35,7 @@ alignment = 2
 layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 2)
+offset_transform_position = Vector2(0, 4)
 text = "12"
 horizontal_alignment = 2
 vertical_alignment = 2
@@ -43,6 +43,8 @@ vertical_alignment = 2
 [node name="TotalAmmo" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1377659773]
 layout_mode = 2
 size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
 theme_override_colors/font_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
 theme_override_font_sizes/font_size = 8
 text = "/12"
@@ -50,12 +52,22 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=1408130323]
+custom_minimum_size = Vector2(35, 3)
 layout_mode = 2
+size_flags_horizontal = 8
 offset_transform_enabled = true
-offset_transform_position = Vector2(-1, -1)
+offset_transform_position = Vector2(0, -1)
 fill_mode = 1
 nine_patch_stretch = true
 stretch_margin_top = 1
 stretch_margin_bottom = 2
 texture_under = ExtResource("3_6fi6k")
 texture_progress = ExtResource("3_5ysmq")
+
+[node name="Name" type="Label" parent="VBoxContainer" unique_id=337093326]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, -1)
+theme_override_font_sizes/font_size = 8
+text = "SIDEWINDER"
+horizontal_alignment = 2

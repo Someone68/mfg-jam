@@ -1,6 +1,7 @@
 extends CanvasLayer
 @export var gun: Gun
 @onready var ammo_text = $VBoxContainer/HBoxContainer/AmmoCount
+@onready var name_text = $VBoxContainer/Name
 @onready var total_ammo_text = $VBoxContainer/HBoxContainer/TotalAmmo
 @onready var progressbar = $VBoxContainer/TextureProgressBar
 
@@ -8,6 +9,7 @@ extends CanvasLayer
 func _process(_delta: float) -> void:
 	if gun == null: return
 	total_ammo_text.text = "/" + str(gun.magazine_size)
+	name_text.text = gun.gun_name.to_upper()
 	ammo_text.text = str(gun.ammo).pad_zeros(2 if gun.magazine_size < 100 else 3)
 
 	if gun.is_drawing():
