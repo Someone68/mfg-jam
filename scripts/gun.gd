@@ -9,6 +9,9 @@ extends Node2D
 @export var magazine_size := 12
 @export var reload_time := 1.5
 @export var damage := 50
+@export var hold_radius := 4.0
+@export var shoulder := Vector2(-1, -9)
+@export var two_handed := false
 var reloading := false
 var ammo := magazine_size
 var aim_dir := Vector2.RIGHT
@@ -17,13 +20,13 @@ var firing_timer := 0.0
 var reload_timer := 0.0
 const STEPS = 16
 
-const GRIP := Vector2(7, 14)
-const MUZZLE_PX := [
-	Vector2(17, 11),   # 0°
-	Vector2(15, 7),   # 22.5°
-	Vector2(12, 4),   # 45°
-	Vector2(8, 3),   # 67.5°
-	Vector2(4, 3),   # 90°
+@export var GRIP := Vector2(11, 19)
+@export var MUZZLE_PX : Array[Vector2] = [
+	Vector2(23, 14),   # 0°
+	Vector2(20, 10),   # 22.5°
+	Vector2(16, 6),   # 45°
+	Vector2(11, 5),   # 67.5°
+	Vector2(6, 6),   # 90°
 ]
 
 func _ready():
@@ -37,7 +40,8 @@ func _process(delta: float) -> void:
 	firing_timer = max(0, firing_timer - delta)
 	reload_timer = max(0, reload_timer - delta)
 	if reload_timer == 0 and reloading: on_reload_finish()
-	var to_mouse = get_global_mouse_position() - global_position
+	var origin = get_parent().global_position + shoulder
+	var to_mouse = get_global_mouse_position() - origin
 	if to_mouse != Vector2.ZERO:
 		aim_dir = to_mouse.normalized()
 	
@@ -50,6 +54,8 @@ func _process(delta: float) -> void:
 	var k = int(round(a / (TAU / STEPS)))
 	
 	scale.x = -1 if aiming_left else 1
+	var snapped_dir = Vector2.from_angle(snappedf(aim_dir.angle(), TAU / STEPS))
+	position = (shoulder + snapped_dir * hold_radius).round()
 	if k >= 0:
 		gun.frame = k
 		gun.rotation = 0
