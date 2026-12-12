@@ -137,7 +137,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"down_run",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -171,7 +171,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"side_run",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -205,7 +205,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"up_run",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eln1"]
@@ -221,7 +221,7 @@ gun = NodePath("../Gun")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=419040541]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_1eln1")
-animation = &"down_idle"
+animation = &"up_run"
 
 [node name="LeftHand" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1095928167]
 position = Vector2(-5, 3)

@@ -65,16 +65,16 @@ func _process(delta: float) -> void:
 	
 	$GunSprite/Muzzle.position = MUZZLE_PX[gun.frame] - GRIP + Vector2(0.5, 0.5)
 	
-	if ammo == 0:
-		reload()
-
 func reload():
 	if ammo == magazine_size or reloading: return
 	reload_timer = reload_time
 	reloading = true
 
 func shoot() -> bool:
-	if reloading or firing_timer > 0 or ammo <= 0: return false
+	if ammo <= 0:
+		reload()
+		return false
+	if reloading or firing_timer > 0: return false
 	var mouse = get_global_mouse_position()
 	var from = $GunSprite/Muzzle.global_position
 	var d = mouse - from
