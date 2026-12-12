@@ -5,7 +5,7 @@ var lifetime := 4.0
 var velocity := Vector2.ZERO
 var traveled := 0.0
 @export var tracer_length := 20.0
-@export_flags_2d_physics var wall_mask := 1
+@export_flags_2d_physics var wall_mask := 1 | 4
 var stopped := false
 
 func _physics_process(delta: float):

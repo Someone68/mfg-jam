@@ -10,6 +10,8 @@ size = Vector2(12, 6)
 size = Vector2(12, 20)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1790052459]
+collision_layer = 2
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_md0e3")
 
@@ -27,9 +29,14 @@ target_desired_distance = 4.0
 debug_enabled = true
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=803130941]
+collision_mask = 9
+collide_with_areas = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=805365630]
 position = Vector2(0, -10)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=227789827]
 shape = SubResource("RectangleShape2D_b23ex")
