@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bkk7tc18tihnv"]
+
+[ext_resource type="PackedScene" uid="uid://hueq7n4yonlq" path="res://scenes/guns/gun.tscn" id="1_7qtse"]
+[ext_resource type="Texture2D" uid="uid://cpl25tfbb4fq" path="res://sprites/Sidewinder-Sheet-hands.png" id="2_tp7yv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voo64"]
+atlas = ExtResource("2_tp7yv")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u323e"]
+atlas = ExtResource("2_tp7yv")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjii7"]
+atlas = ExtResource("2_tp7yv")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll8mb"]
+atlas = ExtResource("2_tp7yv")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66usy"]
+atlas = ExtResource("2_tp7yv")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7qtse"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voo64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u323e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjii7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll8mb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66usy")
+}],
+"loop": 0,
+"name": &"aim",
+"speed": 5.0
+}]
+
+[node name="Gun" unique_id=1441972251 instance=ExtResource("1_7qtse")]
+bullet_spd = 800.0
+magazine_size = 16
+reload_time = 1.2
+damage = 90
+GRIP = Vector2(16, 35)
+MUZZLE_PX = Array[Vector2]([Vector2(33, 31), Vector2(30, 25), Vector2(25, 20), Vector2(19, 17), Vector2(12, 17)])
+
+[node name="GunSprite" parent="." index="0" unique_id=1592710020]
+sprite_frames = SubResource("SpriteFrames_7qtse")

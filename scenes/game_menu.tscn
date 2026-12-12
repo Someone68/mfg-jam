@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bpwyow80hfw47"]
+
+[ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://theme.tres" id="1_mw6r2"]
+[ext_resource type="Script" uid="uid://2kd242mffc7e" path="res://scripts/game_menu.gd" id="2_mw6r2"]
+[ext_resource type="PackedScene" uid="uid://bstqq6wweab3h" path="res://scenes/select_menu.tscn" id="3_aru3y"]
+[ext_resource type="PackedScene" uid="uid://bkwpgscmmnwn2" path="res://scenes/options.tscn" id="3_ldg7d"]
+[ext_resource type="PackedScene" uid="uid://bo4tye7iv7pqv" path="res://scenes/panel_button.tscn" id="4_0b27c"]
+
+[node name="GameMenu" type="Control" unique_id=1708401332]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mw6r2")
+script = ExtResource("2_mw6r2")
+options_menu = ExtResource("3_ldg7d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2012265821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1112055925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1797361367]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1323052083]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Game Menu"
+
+[node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=1682074505 instance=ExtResource("3_aru3y")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackToGame" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=1800551304 instance=ExtResource("4_0b27c")]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "back to game"
+vertical_axis_stretch = 1
+vertical_margin = 4
+
+[node name="Options" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=858332409 instance=ExtResource("4_0b27c")]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "options"
+vertical_axis_stretch = 1
+vertical_margin = 4
+
+[node name="QuitToTitle" parent="MarginContainer/VBoxContainer/SelectMenu" unique_id=185692604 instance=ExtResource("4_0b27c")]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "quit to title"
+vertical_axis_stretch = 1
+vertical_margin = 4
+
+[connection signal="button_pressed" from="MarginContainer/VBoxContainer/SelectMenu" to="." method="_on_select_menu_button_pressed"]

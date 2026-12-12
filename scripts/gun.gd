@@ -2,22 +2,25 @@ class_name Gun
 extends Node2D
 @onready var gun: AnimatedSprite2D = $GunSprite
 @export var bullet : PackedScene
-@export var bullet_spd := 450.0
+@export var bullet_spd := 900.0
 @export var fire_delay := 0.15
-@export var bullet_speed := 300.0
 @export var semi_auto := true 
 @export var magazine_size := 12
 @export var reload_time := 1.5
+@export var reload_amount := -1
+@export var reload_interruptable := false
 @export var damage := 50
 @export var hold_radius := 4.0
 @export var shoulder := Vector2(-1, -9)
 @export var two_handed := false
+@export var pullout_time := 0.5
 var reloading := false
-var ammo := magazine_size
+var ammo := 0
 var aim_dir := Vector2.RIGHT
 var aiming_left := false
 var firing_timer := 0.0
 var reload_timer := 0.0
+var pullout_timer := 0.0
 const STEPS = 16
 
 @export var GRIP := Vector2(11, 19)
@@ -30,6 +33,8 @@ const STEPS = 16
 ]
 
 func _ready():
+	ammo = magazine_size
+	if reload_amount == -1: reload_amount = magazine_size
 	gun.animation = "aim"
 	gun.centered = false
 	gun.offset = -GRIP
@@ -39,6 +44,7 @@ func _ready():
 func _process(delta: float) -> void:
 	firing_timer = max(0, firing_timer - delta)
 	reload_timer = max(0, reload_timer - delta)
+	pullout_timer = max(0, pullout_timer - delta)
 	if reload_timer == 0 and reloading: on_reload_finish()
 	var origin = get_parent().global_position + shoulder
 	var to_mouse = get_global_mouse_position() - origin
@@ -64,17 +70,31 @@ func _process(delta: float) -> void:
 		gun.rotation = PI / 2
 	
 	$GunSprite/Muzzle.position = MUZZLE_PX[gun.frame] - GRIP + Vector2(0.5, 0.5)
-	
+
+func start_draw() -> void:
+	pullout_timer = pullout_time
+	rotation_degrees = -60
+	create_tween().tween_property(self, "rotation_degrees", 0.0, pullout_time) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func is_drawing() -> bool:
+	return pullout_timer > 0.0
+
 func reload():
+	if is_drawing(): return
 	if ammo == magazine_size or reloading: return
 	reload_timer = reload_time
 	reloading = true
 
 func shoot() -> bool:
+	if is_drawing(): return false
 	if ammo <= 0:
 		reload()
 		return false
-	if reloading or firing_timer > 0: return false
+	if (reloading and not reload_interruptable) or firing_timer > 0: return false
+	if reloading:
+		reloading = false
+		reload_timer = 0.0
 	var mouse = get_global_mouse_position()
 	var from = $GunSprite/Muzzle.global_position
 	var d = mouse - from
@@ -93,5 +113,6 @@ func shoot() -> bool:
 	return true
 
 func on_reload_finish() -> void:
-	ammo = magazine_size
+	ammo = min(magazine_size, ammo + reload_amount)
 	reloading = false
+	if not ammo == magazine_size: reload()

@@ -4,3 +4,7 @@
 
 [resource]
 default_font = ExtResource("1_e1x85")
+MarginContainer/constants/margin_bottom = 25
+MarginContainer/constants/margin_left = 25
+MarginContainer/constants/margin_right = 25
+MarginContainer/constants/margin_top = 15

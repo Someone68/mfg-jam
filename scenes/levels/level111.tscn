@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b32aqh4sx48gk" path="res://scenes/rooms/room.tscn" id="5_tjq4n"]
 [ext_resource type="PackedScene" uid="uid://75lf4hx360va" path="res://scenes/rooms/spawnpoint.tscn" id="7_78nqy"]
 [ext_resource type="PackedScene" uid="uid://n7y8nlcw3rtd" path="res://scenes/rooms/exitpoc.tscn" id="8_eigtv"]
+[ext_resource type="PackedScene" uid="uid://bpwyow80hfw47" path="res://scenes/game_menu.tscn" id="10_qgdy2"]
 
 [sub_resource type="Resource" id="Resource_82voi"]
 script = ExtResource("2_tjq4n")
@@ -72,6 +73,7 @@ y_sort_enabled = true
 script = ExtResource("1_qbenr")
 rooms = Array[ExtResource("2_tjq4n")]([SubResource("Resource_82voi"), SubResource("Resource_eigtv"), SubResource("Resource_vwlsr"), SubResource("Resource_16gvf"), SubResource("Resource_78nqy"), SubResource("Resource_qv21c")])
 player = ExtResource("3_b04up")
+game_menu = ExtResource("10_qgdy2")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=693467267]
 layer = -2477
