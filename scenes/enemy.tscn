@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bdyudinno53um"]
+
+[ext_resource type="Script" uid="uid://dykitl47udpsv" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://djbbmgcxv512k" path="res://sprites/player-placeholder.png" id="3_nenq2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eln1"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b23ex"]
+size = Vector2(12, 20)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1790052459]
+motion_mode = 1
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=950325764]
+position = Vector2(0, -10)
+texture = ExtResource("3_nenq2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539359538]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_1eln1")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=802619469]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+debug_enabled = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=803130941]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=805365630]
+position = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=227789827]
+shape = SubResource("RectangleShape2D_b23ex")
