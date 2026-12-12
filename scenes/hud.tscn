@@ -4,12 +4,16 @@
 [ext_resource type="Script" uid="uid://djnd35qxmkbb7" path="res://scripts/hud.gd" id="1_oo0fn"]
 [ext_resource type="Texture2D" uid="uid://flyakbausvff" path="res://sprites/progressbar.png" id="3_5ysmq"]
 [ext_resource type="Texture2D" uid="uid://bt6sx3qbyfi64" path="res://sprites/empty_progressbar.png" id="3_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://c01dgbchv1j3h" path="res://sprites/health_bar_shield.png" id="3_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://dhx50bjt07o1r" path="res://sprites/health_bar_layer1.png" id="5_5pdws"]
 [ext_resource type="Texture2D" uid="uid://e3hl6xeqds56" path="res://sprites/health_bar_Layer3.png" id="6_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://c3at31pf80w3l" path="res://sprites/health_bar_layer2.png" id="7_0i1j5"]
+[ext_resource type="Texture2D" uid="uid://bqkkxjpqn3ug1" path="res://sprites/shield.png" id="9_0i1j5"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1885864821]
 script = ExtResource("1_oo0fn")
+health_bar_texture = ExtResource("7_0i1j5")
+shield_bar_texture = ExtResource("3_hd3ao")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2127010001]
 anchors_preset = 3
@@ -106,3 +110,18 @@ stretch_margin_bottom = 1
 texture_under = ExtResource("5_5pdws")
 texture_over = ExtResource("6_hd3ao")
 texture_progress = ExtResource("7_0i1j5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=677895713]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -10.0
+offset_right = 48.0
+offset_bottom = -4.0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1410013843]
+layout_mode = 2
+texture = ExtResource("9_0i1j5")
+stretch_mode = 1

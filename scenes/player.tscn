@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ds1c0s47hxp7b"]
 
 [ext_resource type="Script" uid="uid://xgojviqecmg" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://ydjxttgdn3qd" path="res://scenes/guns/septa.tscn" id="2_fjrip"]
 [ext_resource type="PackedScene" uid="uid://dy2uhr0inot7l" path="res://scenes/hud.tscn" id="2_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://12840hs8wjh" path="res://scenes/guns/echo.tscn" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://17mnbxjieq60" path="res://sprites/player-spitesheet.png" id="3_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://c0jvsnf24tvqv" path="res://scenes/camera.tscn" id="5_qlg0r"]
-[ext_resource type="PackedScene" uid="uid://bkk7tc18tihnv" path="res://scenes/guns/sidewinder.tscn" id="5_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://md72ngppbh16" path="res://sprites/hand.png" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
@@ -220,7 +220,7 @@ collision_layer = 2
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_g2els")
-loadout = Array[PackedScene]([ExtResource("5_tuyoq"), ExtResource("3_fjrip")])
+loadout = Array[PackedScene]([ExtResource("2_fjrip"), ExtResource("3_fjrip")])
 
 [node name="HUD" parent="." unique_id=1885864821 instance=ExtResource("2_qlg0r")]
 
