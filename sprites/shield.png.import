@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l25tnnrktrfu"
-path="res://.godot/imported/sheild.png-d8d7f4eef07e462fac1100cd8cd6e67d.ctex"
+uid="uid://bqkkxjpqn3ug1"
+path="res://.godot/imported/shield.png-2dd44654d4cd363eec180ee8ec5435a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/sheild.png"
-dest_files=["res://.godot/imported/sheild.png-d8d7f4eef07e462fac1100cd8cd6e67d.ctex"]
+source_file="res://sprites/shield.png"
+dest_files=["res://.godot/imported/shield.png-2dd44654d4cd363eec180ee8ec5435a6.ctex"]
 
 [params]
 
