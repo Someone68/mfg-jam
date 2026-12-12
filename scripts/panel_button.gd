@@ -21,7 +21,12 @@ enum AxisStretchMode {
 @export var vertical_margin: int = 0:
 	set(value):
 		vertical_margin = max(value, 0)
-		_update_margin.call_deferred()
+		if is_inside_tree():
+			_update_margin()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:
+		_update_margin()
 
 func _update_margin() -> void:
 	$".".custom_minimum_size.y = $".".get_minimum_size().y + vertical_margin if vertical_margin > 0 else 0
