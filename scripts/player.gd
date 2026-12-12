@@ -11,8 +11,10 @@ var guns: Array[Node2D] = []
 var gun_index := 0
 var gun: Node2D
 @export var health := 200
+@export var max_health := 200
 
 func _ready() -> void:
+	$HUD.player = self
 	for scene in loadout:
 		var g: Node2D = scene.instantiate()
 		g.position = $GunPoint.position
