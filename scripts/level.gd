@@ -373,7 +373,7 @@ func _ready() -> void:
 		spawn_player()
 		spawn_enemies(enemy_count)
 		return
-	return push_error("level gen cooked")
+	push_error("level gen cooked")
 
 # tbh i have no clue how this shit works lmao
 func l_path(a: Vector2i, b: Vector2i, horizontal_first: bool) -> Array[Vector2i]:
@@ -457,3 +457,13 @@ func exit_start(ex: Dictionary) -> Vector2i:
 	if d == Vector2i.UP or d == Vector2i.LEFT:
 		return ex.pos + d * corridor_size
 	return ex.pos + d
+
+
+# non-crazy game menu code
+@export var game_menu: PackedScene
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		var canvas := CanvasLayer.new()
+		add_child(canvas)
+		canvas.add_child(game_menu.instantiate())
+		get_tree().paused = true

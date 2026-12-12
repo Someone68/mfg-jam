@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 @export var speed := 110
+var just_exited := false
 @onready var dir : Vector2
 @onready var lookdir : Vector2
 @onready var off_hand: Sprite2D = $AnimatedSprite2D/LeftHand
@@ -75,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 	if velocity.length() > 0.1: state = PlayerState.RUN
 	else: state = PlayerState.IDLE
 	
-	if Input.is_action_just_pressed(&"attack") if gun.semi_auto else Input.is_action_pressed(&"attack"):
+	if not just_exited and Input.is_action_just_pressed(&"attack") if $Gun.semi_auto else Input.is_action_pressed(&"attack"):
 		if gun.shoot(): $Camera.apply_noise_shake()
 	
 	if Input.is_action_just_pressed(&"reload"): gun.reload()
