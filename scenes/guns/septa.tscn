@@ -47,6 +47,7 @@ animations = [{
 }]
 
 [node name="Gun" unique_id=1441972251 instance=ExtResource("1_1g4r1")]
+gun_name = "Septa"
 bullet_spd = 700.0
 
 [node name="GunSprite" parent="." index="0" unique_id=1592710020]

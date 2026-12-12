@@ -1,6 +1,7 @@
 class_name Gun
 extends Node2D
 @onready var gun: AnimatedSprite2D = $GunSprite
+@export var gun_name : String
 @export var bullet : PackedScene
 @export var bullet_spd := 900.0
 @export var fire_delay := 0.15
