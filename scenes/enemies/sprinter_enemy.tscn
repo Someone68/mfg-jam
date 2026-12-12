@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blblit5wp1qhq"]
+
+[ext_resource type="PackedScene" uid="uid://bdyudinno53um" path="res://scenes/enemies/enemy.tscn" id="1_moqsh"]
+[ext_resource type="Script" uid="uid://hv3ylb0bwfs0" path="res://scripts/enemies/sprinter_enemy.gd" id="2_h8sph"]
+
+[node name="SprinterEnemy" unique_id=1790052459 instance=ExtResource("1_moqsh")]
+script = ExtResource("2_h8sph")
+fast_radius = 75
+fast_speed = 110

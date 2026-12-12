@@ -12,7 +12,7 @@ class_name Level extends Node2D
 @export var wall_source := 0
 @export var wall_atlas := Vector2i(0, 0)
 @export var player: PackedScene
-@export var enemy: PackedScene = preload("res://scenes/enemy.tscn")
+@export var enemy: PackedScene = preload("res://scenes/enemies/enemy.tscn")
 @onready var enemy_count := 100
 @onready var floor_layer: TileMapLayer = $Floor
 @onready var walls_layer: TileMapLayer = $Walls

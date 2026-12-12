@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d3jjvmln0w4h4"]
+
+[ext_resource type="PackedScene" uid="uid://bdyudinno53um" path="res://scenes/enemies/enemy.tscn" id="1_l188l"]
+[ext_resource type="Script" uid="uid://h3fl7xioibw" path="res://scripts/enemies/melee_enemy.gd" id="2_ru65g"]
+
+[node name="MeleeEnemy" unique_id=1790052459 instance=ExtResource("1_l188l")]
+script = ExtResource("2_ru65g")
