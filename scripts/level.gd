@@ -13,6 +13,7 @@ class_name Level extends Node2D
 @export var wall_atlas := Vector2i(0, 0)
 @export var player: PackedScene
 @export var enemy: PackedScene = preload("res://scenes/enemy.tscn")
+@onready var enemy_count := 100
 @onready var floor_layer: TileMapLayer = $Floor
 @onready var walls_layer: TileMapLayer = $Walls
 var room_sizes := {}
@@ -220,12 +221,14 @@ func spawn_enemies(count: int) -> void:
 	for i in room_data.size():
 		if i != spawn_index and i != exit_index:
 			valid_rooms.append(room_data[i])
-	if valid_rooms.is_empty():
-		return
 	for i in range(count):
+		if valid_rooms.is_empty():
+			return
 		var _enemy := enemy.instantiate() as Enemy
 		add_child(_enemy)
-		_enemy.global_position = floor_layer.to_global(floor_layer.map_to_local(valid_rooms.pick_random()["rect"].get_center()))
+		var random_room := randi_range(0, valid_rooms.size() - 1)
+		_enemy.global_position = floor_layer.to_global(floor_layer.map_to_local(valid_rooms[random_room]["rect"].get_center()))
+		valid_rooms.pop_at(random_room)
 
 func add_nav_data() -> void:
 	var polygon := NavigationPolygon.new()
@@ -368,7 +371,7 @@ func _ready() -> void:
 		wall_corridors()
 		add_nav_data()
 		spawn_player()
-		spawn_enemies(10)
+		spawn_enemies(enemy_count)
 		return
 	return push_error("level gen cooked")
 
