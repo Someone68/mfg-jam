@@ -35,8 +35,7 @@ collide_with_areas = true
 [node name="Hitbox" type="Area2D" parent="." unique_id=805365630]
 position = Vector2(0, -10)
 collision_layer = 4
-collision_mask = 0
-monitoring = false
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=227789827]
 shape = SubResource("RectangleShape2D_b23ex")

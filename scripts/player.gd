@@ -10,6 +10,7 @@ var just_exited := false
 var guns: Array[Node2D] = []
 var gun_index := 0
 var gun: Node2D
+@export var health := 200
 
 func _ready() -> void:
 	for scene in loadout:
@@ -84,3 +85,10 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed(&"weapon_2"): equip(1)
 	velocity = input_direction * speed
 	move_and_slide()
+
+func take_damage(damage_amt: int):
+	if $Cooldown.is_stopped():
+		$Cooldown.start()
+		health -= damage_amt
+		if health <= 0:
+			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

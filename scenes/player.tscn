@@ -252,3 +252,6 @@ monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2008597593]
 shape = SubResource("RectangleShape2D_qlg0r")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=715261517]
+one_shot = true

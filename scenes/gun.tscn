@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://8ey3ocr4kdhr"]
+
+[ext_resource type="Script" uid="uid://mjcqxf34a488" path="res://scripts/gun.gd" id="1_og67c"]
+[ext_resource type="Texture2D" uid="uid://dwle3yyxh4kr1" path="res://sprites/gun_placeholder.png" id="1_x77fm"]
+[ext_resource type="PackedScene" uid="uid://cbhl5f4slhy0o" path="res://scenes/bullet.tscn" id="2_gp1hk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og67c"]
+atlas = ExtResource("1_x77fm")
+region = Rect2(0, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp1hk"]
+atlas = ExtResource("1_x77fm")
+region = Rect2(22, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd4js"]
+atlas = ExtResource("1_x77fm")
+region = Rect2(44, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b133"]
+atlas = ExtResource("1_x77fm")
+region = Rect2(66, 0, 22, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haq8l"]
+atlas = ExtResource("1_x77fm")
+region = Rect2(88, 0, 22, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eln1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_og67c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp1hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd4js")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b133")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haq8l")
+}],
+"loop": 0,
+"name": &"aim",
+"speed": 0.0
+}]
+
+[node name="Gun" type="Node2D" unique_id=1441972251]
+script = ExtResource("1_og67c")
+bullet = ExtResource("2_gp1hk")
+
+[node name="GunSprite" type="AnimatedSprite2D" parent="." unique_id=1592710020]
+position = Vector2(-8, -14)
+sprite_frames = SubResource("SpriteFrames_1eln1")
+animation = &"aim"
+centered = false
+
+[node name="Muzzle" type="Marker2D" parent="GunSprite" unique_id=1564166919]
+position = Vector2(18, 11)
