@@ -5,5 +5,10 @@
 
 [node name="SprinterEnemy" unique_id=1790052459 instance=ExtResource("1_moqsh")]
 script = ExtResource("2_h8sph")
-fast_radius = 75
-fast_speed = 110
+speed_data = Array[Dictionary]([{
+"radius": 75,
+"speed": 110
+}, {
+"radius": 100,
+"speed": 75
+}])
