@@ -10,7 +10,6 @@ bullet = ExtResource("2_gp1hk")
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="." unique_id=1592710020]
 position = Vector2(-8, -14)
-animation = &"aim"
 centered = false
 
 [node name="Muzzle" type="Marker2D" parent="GunSprite" unique_id=1564166919]
