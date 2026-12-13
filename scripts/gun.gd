@@ -9,6 +9,7 @@ var fire_delay_derived := -1.0
 @export var semi_auto := true 
 @export var magazine_size := 12
 @export var reload_time := 1.5
+var reload_time_derived := -1.0
 @export var reload_amount := -1
 @export var reload_interruptable := false
 @export var damage := 50
@@ -60,6 +61,7 @@ func _ready():
 
 func _process(delta: float) -> void:
 	fire_delay_derived = Util.apply_mods(fire_delay, Util.get_mods(player.runes, "firerate_modifier"))
+	reload_time_derived = reload_time + Util.get_mods_sum(player.runes, &"reload_time_add")
 	firing_timer = max(0, firing_timer - delta)
 	reload_timer = max(0, reload_timer - delta)
 	pullout_timer = max(0, pullout_timer - delta)
@@ -101,7 +103,7 @@ func is_drawing() -> bool:
 func reload() -> void:
 	if is_drawing(): return
 	if ammo == magazine_size or reloading: return
-	reload_timer = reload_time
+	reload_timer = reload_time_derived
 	reloading = true
 
 func shoot() -> bool:

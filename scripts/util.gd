@@ -14,7 +14,9 @@ func apply_mods(value: float, mods: Array) -> float:
 
 func get_mods(runes: Array[Rune], prop: StringName) -> Array[float]:
 	var modifiers: Array[float] = []
-	modifiers.assign(runes.map(func(r): return r.get(prop)))
+	for rune in runes:
+		for e in rune.get_effects():
+			modifiers.append(e.get_mod(prop))
 	return modifiers
 
 func get_mods_sum(runes: Array[Rune], prop: StringName) -> float:

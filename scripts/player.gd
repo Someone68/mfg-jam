@@ -24,8 +24,26 @@ var health := 200
 @export_range(0.0, 100.0) var damage_block_chance := 0
 @export var reload_time_add := 0.0
 @export var runes: Array[Rune] = []
+signal rune_upgraded(rune: Rune, upgrade: RuneUpgrade)
+
+func upgrade_rune(rune: Rune, option_index: int) -> void:
+	if not rune.can_upgrade():
+		return
+	rune.choose(option_index)
+	rune_upgraded.emit(rune, rune.chosen.back())
+
+func get_upgradable_runes() -> Array[Rune]:
+	var out: Array[Rune] = []
+	out.assign(runes.filter(func(r): return r.can_upgrade()))
+	return out
 
 func _ready() -> void:
+	var copies: Array[Rune] = []
+	for r in runes:
+		copies.append(r.duplicate())
+	runes = copies
+	max_health_derived = roundi(Util.apply_mods(max_health, Util.get_mods(runes, &"max_health_modifier")))
+	health = max_health_derived
 	$HUD.player = self
 	for scene in loadout:
 		var g: Node2D = scene.instantiate()
@@ -65,6 +83,13 @@ func get_cardinal(sprite: Node2D) -> Vector2:
 	return Vector2.from_angle(snappedf(direction.angle(), PI / 2)).round()
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("debug 1"):
+		print("debug 1 pressed; upgrading rune 1, 0 index")
+		upgrade_rune(runes[0], 0)
+	if Input.is_action_just_pressed("debug 2"):
+		print("debug 2 pressed; upgrading rune 1, 1 index")
+		upgrade_rune(runes[0], 1)
+	
 	off_hand.visible = not gun.two_handed
 	dir = (get_global_mouse_position() - global_position).normalized()
 	lookdir = get_cardinal($AnimatedSprite2D)
@@ -85,23 +110,33 @@ func _process(_delta: float) -> void:
 	if behind != is_behind:
 		move_child(gun, 0 if behind else get_child_count() - 1)
 
-func _physics_process(_delta: float) -> void:
+func _emit(hook: StringName, args: Array = []) -> void:
+	var full := [self] + args
+	for rune in runes:
+		for e in rune.get_effects():
+			e.callv(hook, full)
+
+func _physics_process(delta: float) -> void:
+	for r in runes:
+		r.mods.update(delta)
+	_emit(&"tick", [delta])
 	var input_direction = Input.get_vector(&"left", &"right", &"up", &"down")
-	
+
 	if velocity.length() > 0.1: state = PlayerState.RUN
 	else: state = PlayerState.IDLE
-	
-	if not just_exited and Input.is_action_just_pressed(&"attack") if gun.semi_auto else Input.is_action_pressed(&"attack"):
+
+	var wants_shoot: bool = Input.is_action_just_pressed(&"attack") if gun.semi_auto else Input.is_action_pressed(&"attack")
+	if not just_exited and wants_shoot:
 		if gun.shoot(): $Camera.apply_noise_shake()
-	if just_exited:
-		just_exited = false
-	
-	max_health_derived = round(Util.apply_mods(max_health, Util.get_mods(runes, "max_health_modifier")))
-	
+	just_exited = false
+
+	max_health_derived = roundi(Util.apply_mods(max_health, Util.get_mods(runes, &"max_health_modifier")))
+	health = mini(health, max_health_derived)
+
 	if Input.is_action_just_pressed(&"reload"): gun.reload()
 	if Input.is_action_just_pressed(&"weapon_1") and gun_index != 0: equip(0)
 	if Input.is_action_just_pressed(&"weapon_2") and gun_index != 1: equip(1)
-	velocity = input_direction * Util.apply_mods(speed, Util.get_mods(runes, "mvmt_speed_modifier"))
+	velocity = input_direction * Util.apply_mods(speed, Util.get_mods(runes, &"mvmt_speed_modifier"))
 	move_and_slide()
 
 func gain_shields(amt: int) -> void:
@@ -110,31 +145,41 @@ func gain_shields(amt: int) -> void:
 func heal(heal_amt: int):
 	health = clampi(health + heal_amt, 0, max_health_derived)
 
-func take_damage(damage: DamageContext):
-	var block_chance = Util.get_mods_sum(runes, "damage_block_chance") / 100
-	var modified_damage : int = round(Util.apply_mods(damage.amount, Util.get_mods(runes, "damage_taken_modifier")))
-	var blocked = false
-	var shield_used = false
-	if randf() < block_chance:
-		blocked = true
-	elif shields > 0:
-		shields -= 1
-		shield_used = true
-	else:
-		health -= modified_damage
-		if health <= 0:
-			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-			return
-		
+func take_damage(damage: DamageContext) -> void:
+	var block_chance := Util.get_mods_sum(runes, &"damage_block_chance") / 100.0
+	var modified_damage: int = roundi(Util.apply_mods(damage.amount, Util.get_mods(runes, &"damage_taken_modifier")))
+	var blocked := randf() < block_chance
+	var shield_used := false
+
+	if not blocked:
+		if shields > 0 and not damage.pierces_shields:
+			shields -= 1
+			shield_used = true
+		else:
+			health -= modified_damage
+
+	_spawn_damage_label(blocked, shield_used, modified_damage)
+
+	if blocked:
+		return
+
+	damage.amount = modified_damage
+	damage.shield_broken = shield_used
+	_emit(&"on_damage_taken", [damage])
+
+	if health <= 0:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
+
+func _spawn_damage_label(blocked: bool, shield_used: bool, amount: int) -> void:
 	var label := Label.new()
 	label.z_index = 64
 	label.position = Vector2([randi_range(-12, -8), randi_range(8, 12)].pick_random(), randi_range(-25, -15))
-	label.text = "NULLIFIED" if blocked else "BROKEN" if shield_used else str(modified_damage)
+	label.text = "NULLIFIED" if blocked else "BROKEN" if shield_used else str(amount)
 	label.theme = preload("res://theme.tres")
 	label.add_theme_font_size_override(&"font_size", 8)
 	label.add_theme_color_override(&"font_color", Color(1, 0, 1, 1) if blocked else Color(1, 1, 0) if shield_used else Color(1, 0, 0, 1))
 	add_child(label)
-	
+
 	var tween := label.create_tween().set_parallel()
 	tween.tween_property(label, ^"global_position", label.global_position + Vector2(0, 6), 0.3)
 	if blocked:
@@ -143,8 +188,4 @@ func take_damage(damage: DamageContext):
 		tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0.8, 0, 0.4), 0.3).from(Color(1.0, 1.0, 0.0))
 	else:
 		tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0, 0, 0.4), 0.3).from(Color(1.0, 0.0, 0.0))
-	await tween.finished
-	label.queue_free()
-	
-	damage.amount = 0 if blocked else modified_damage
-	for r in runes: r.on_damage_taken(self, damage)
+	tween.finished.connect(label.queue_free)

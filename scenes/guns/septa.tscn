@@ -52,3 +52,4 @@ bullet_spd = 700.0
 
 [node name="GunSprite" parent="." index="0" unique_id=1592710020]
 sprite_frames = SubResource("SpriteFrames_xamng")
+animation = &"aim"

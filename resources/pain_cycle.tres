@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="PainCycle" format=3 uid="uid://b6h8nlawlsf5e"]
+
+[ext_resource type="Script" uid="uid://lujfcast3dom" path="res://scripts/runes/pain_cycle/pain_cycle.gd" id="1_5bw15"]
+[ext_resource type="Script" uid="uid://bb1hbrrbsithq" path="res://scripts/runes/rune_tier.gd" id="2_85yyu"]
+[ext_resource type="Script" uid="uid://b1e73kke4tx1k" path="res://scripts/runes/rune_upgrade.gd" id="3_85yyu"]
+
+[sub_resource type="Resource" id="Resource_1cqcw"]
+script = ExtResource("3_85yyu")
+id = "1"
+name = "1"
+description = "Deal 25% more increased damage, but take 25% more increased damage."
+damage_modifier = 25
+damage_taken_modifier = 25
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_8f1p6"]
+script = ExtResource("2_85yyu")
+options = Array[ExtResource("3_85yyu")]([SubResource("Resource_1cqcw")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[sub_resource type="Resource" id="Resource_85yyu"]
+script = ExtResource("3_85yyu")
+id = "2"
+name = "2"
+description = "100% increased damage for 2 seconds after shield break. Shields no longer block damage, they instead absorb 50% damage."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_xjur4"]
+script = ExtResource("2_85yyu")
+options = Array[ExtResource("3_85yyu")]([SubResource("Resource_85yyu")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[sub_resource type="Resource" id="Resource_sry5p"]
+script = ExtResource("3_85yyu")
+id = "3a"
+name = "3a"
+description = "40% increased damage with no shields. On shield break, break all other shields."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_40k7y"]
+script = ExtResource("3_85yyu")
+id = "3b"
+name = "3b"
+description = "50% increased movement speed and 50% increased attack speed when under 50% health."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_d5lku"]
+script = ExtResource("2_85yyu")
+options = Array[ExtResource("3_85yyu")]([SubResource("Resource_sry5p"), SubResource("Resource_40k7y")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[sub_resource type="Resource" id="Resource_cqjg5"]
+script = ExtResource("3_85yyu")
+id = "11"
+name = "11"
+description = "When taking damage or breaking a shield, deal 300% increased damage and pierce enemies for 4 seconds."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_c7cc2"]
+script = ExtResource("2_85yyu")
+options = Array[ExtResource("3_85yyu")]([SubResource("Resource_cqjg5")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[resource]
+script = ExtResource("1_5bw15")
+name = "Pain Cycle"
+description = "Deal 25% increased damage, but take 25% increased damage."
+tiers = Array[ExtResource("2_85yyu")]([SubResource("Resource_8f1p6"), SubResource("Resource_xjur4"), SubResource("Resource_d5lku"), SubResource("Resource_c7cc2")])
+damage_modifier = 25
+damage_taken_modifier = 25
+metadata/_custom_type_script = "uid://lujfcast3dom"
