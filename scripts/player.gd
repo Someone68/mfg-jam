@@ -103,3 +103,20 @@ func take_damage(damage: DamageContext):
 	health -= damage.amount
 	if health <= 0:
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+		return
+	
+	var label := Label.new()
+	label.position = Vector2([randi_range(-12, -8), randi_range(8, 12)].pick_random(), randi_range(-25, -15))
+	label.text = str(damage.amount)
+	label.theme = preload("res://theme.tres")
+	label.add_theme_font_size_override(&"font_size", 8)
+	label.add_theme_color_override(&"font_color", Color(1, 0, 0, 1))
+	add_child(label)
+	
+	for i in range(6):
+		await get_tree().create_timer(0.05).timeout
+		if is_instance_valid(label):
+			label.global_position -= Vector2(0, -1)
+			label.remove_theme_color_override(&"font_color")
+			label.add_theme_color_override(&"font_color", Color(1 - i / 20.0, 0.0, 0.0, 1.0))
+	label.queue_free()
