@@ -7,4 +7,4 @@
 script = ExtResource("2_ru65g")
 
 [node name="AttackCooldown" parent="." index="5" unique_id=41455724]
-wait_time = 2.0
+wait_time = 1.0
