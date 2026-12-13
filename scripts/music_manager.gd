@@ -5,7 +5,9 @@ extends Node
 
 var active_player: AudioStreamPlayer
 var transitioning:= false
+var sfx_players: Array[AudioStreamPlayer] = []
 
+const sfx_pool:= 4
 const fade_length:= 2
 const silent:= -80
 
@@ -13,6 +15,19 @@ func _ready():
 	active_player = music1
 	active_player.volume_db = 0
 	music2.volume_db = silent
+	for i in range(sfx_pool):
+		var player = AudioStreamPlayer.new()
+		player.bus = "SFX"
+		add_child(player)
+		sfx_players.append(player)
+
+func play_sfx(sound: AudioStream, volume_db:= 0):
+	for player in sfx_players:
+		if not player.playing:
+			player.stream = sound
+			player.volume_db = volume_db
+			player.play()
+			return
 
 func change_music(new_stream: AudioStream, fade_time:= fade_length): 
 	if transitioning:
