@@ -10,7 +10,7 @@ func start() -> void:
 
 func go_to_level(next_level: int) -> void:
 	level = next_level
-	get_tree().change_scene_to_file("res://scenes/level.tscn")
+	get_tree().change_scene_to_file.call_deferred("res://scenes/level.tscn")
 
 
 # config saving stuff

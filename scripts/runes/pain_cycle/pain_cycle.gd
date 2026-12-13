@@ -15,6 +15,8 @@ func on_damage_taken(player: Player, ctx: DamageContext) -> void:
 
 	if has_upgrade("2") and ctx.shield_broken:
 		var dmg := DamageContext.new()
+		
+		@warning_ignore("integer_division")
 		dmg.amount = ctx.amount / 2
 		dmg.source = ctx.source if ctx.source else player
 		dmg.pierces_shields = true
@@ -30,6 +32,7 @@ func tick(player: Player, delta: float) -> void:
 	if has_upgrade("3a"):
 		mods.set_mod(&"damage_modifier", &"3a", 40 if player.shields == 0 else 0)
 	if has_upgrade("3b"):
+		@warning_ignore("integer_division")
 		var low := player.health < player.max_health_derived / 2
 		mods.set_mod(&"mvmt_speed_modifier", &"3b_speed", 50 if low else 0)
 		mods.set_mod(&"firerate_modifier", &"3b_attack", -50 if low else 0)

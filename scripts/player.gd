@@ -168,7 +168,7 @@ func take_damage(damage: DamageContext) -> void:
 	_emit(&"on_damage_taken", [damage])
 
 	if health <= 0:
-		get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
+		get_tree().change_scene_to_file.call_deferred("res://scenes/game_over.tscn")
 
 func _spawn_damage_label(blocked: bool, shield_used: bool, amount: int) -> void:
 	var label := Label.new()
