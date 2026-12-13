@@ -1,5 +1,6 @@
 class_name Room extends Node2D
-
+func _ready():
+	MusicManager.change_music(preload("res://Sounds/MFG_GJ-final-v1-loop.mp3"))
 var doors : Array[Dictionary]
 var size : Vector2i
 
