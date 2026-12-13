@@ -85,6 +85,8 @@ func _physics_process(_delta: float) -> void:
 	
 	if not just_exited and Input.is_action_just_pressed(&"attack") if gun.semi_auto else Input.is_action_pressed(&"attack"):
 		if gun.shoot(): $Camera.apply_noise_shake()
+	if just_exited:
+		just_exited = false
 	
 	if Input.is_action_just_pressed(&"reload"): gun.reload()
 	if Input.is_action_just_pressed(&"weapon_1") and gun_index != 0: equip(0)
