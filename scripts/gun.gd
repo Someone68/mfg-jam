@@ -114,10 +114,15 @@ func shoot() -> bool:
 	var pivot_d = mouse - global_position
 	if pivot_d.length() < (from - global_position).length() + 4:
 		d = pivot_d
+		from = global_position
 	if d == Vector2.ZERO:
 		return false
 	var b = bullet.instantiate()
 	b.global_position = from
+	b.origin = global_position
+	var feet_y: float = get_parent().global_position.y
+	b.height = feet_y - from.y
+	b.origin_height = feet_y - global_position.y
 	b.velocity = d.normalized() * bullet_spd
 	b.damage = damage
 	b.player = player
