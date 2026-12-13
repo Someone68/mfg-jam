@@ -11,3 +11,6 @@ func _on_select_menu_button_pressed(button: PanelButton) -> void:
 			$MarginContainer.hide()
 		"Quit":
 			get_tree().quit()
+			
+func _ready():
+	MusicManager.change_music(preload("res://Sounds/MFG_GJ2-final-v2.mp3"))
