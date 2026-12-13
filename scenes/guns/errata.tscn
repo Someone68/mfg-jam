@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c851mfwbnw8al"]
+
+[ext_resource type="PackedScene" uid="uid://hueq7n4yonlq" path="res://scenes/guns/gun.tscn" id="1_w451m"]
+[ext_resource type="Texture2D" uid="uid://cw0a88ai8snri" path="res://sprites/errata-Sheet.png" id="2_26g30"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah8tp"]
+atlas = ExtResource("2_26g30")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb02i"]
+atlas = ExtResource("2_26g30")
+region = Rect2(36, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybp3a"]
+atlas = ExtResource("2_26g30")
+region = Rect2(72, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dv32"]
+atlas = ExtResource("2_26g30")
+region = Rect2(108, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3l52"]
+atlas = ExtResource("2_26g30")
+region = Rect2(144, 0, 36, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ah8tp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah8tp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vb02i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybp3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dv32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3l52")
+}],
+"loop": 1,
+"name": &"aim",
+"speed": 5.0
+}]
+
+[node name="Gun" unique_id=1441972251 instance=ExtResource("1_w451m")]
+gun_name = "Errata"
+bullet_spd = 700.0
+fire_delay = 0.05
+semi_auto = false
+magazine_size = 30
+reload_time = 2.5
+damage = 30
+GRIP = Vector2(15, 24)
+MUZZLE_PX = Array[Vector2]([Vector2(30, 19), Vector2(27, 13), Vector2(22, 9), Vector2(16, 7), Vector2(10, 8)])
+
+[node name="GunSprite" parent="." index="0" unique_id=1592710020]
+sprite_frames = SubResource("SpriteFrames_ah8tp")
+animation = &"aim"
