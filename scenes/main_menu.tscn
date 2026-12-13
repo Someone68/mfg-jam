@@ -34,8 +34,8 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=979704242]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Some Title"
+theme_override_font_sizes/font_size = 24
+text = "Descending the Mineshaft"
 
 [node name="SelectMenu" parent="MarginContainer/VBoxContainer" unique_id=1682074505 instance=ExtResource("3_wu84c")]
 layout_mode = 2
