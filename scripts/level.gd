@@ -5,7 +5,7 @@ class_name Level extends Node2D
 @export var corridor_size := 2
 @export var rooms : Array[RoomEntry]
 @export var floor_source := 0
-@export var floor_atlas := Vector2i(0, 0)
+@export var floor_atlas := Vector2i(1, 0)
 @export var min_leaf := 16
 @export var max_depth := 5
 @export var leaf_padding := 1
@@ -32,6 +32,39 @@ var room_data: Array[Dictionary] = []
 var astar := AStarGrid2D.new()
 var placed : Array[Rect2i] = []
 var connected_all_rooms := true
+
+func find_terrain(layer: TileMapLayer, terrain_name: String) -> Vector2i:
+	var ts := layer.tile_set
+	for s in ts.get_terrain_sets_count():
+		for t in ts.get_terrains_count(s):
+			if ts.get_terrain_name(s, t) == terrain_name:
+				return Vector2i(s, t)
+	push_error("terrain not found: " + terrain_name)
+	return Vector2i(-1, -1)
+
+func is_wall(c: Vector2i) -> bool:
+	return walls_layer.get_cell_source_id(c) != -1
+
+func is_floor(c: Vector2i) -> bool:
+	return floor_layer.get_cell_source_id(c) != -1 and not is_wall(c)
+
+func retile_walls() -> void:
+	for c in walls_layer.get_used_cells():
+		if is_floor(c + Vector2i.DOWN):
+			var up := c + Vector2i.UP
+			if not is_wall(up) and floor_layer.get_cell_source_id(up) == -1:
+				walls_layer.set_cell(up, wall_source, wall_atlas)
+
+	var t := find_terrain(walls_layer, "Wall")
+	var cells := walls_layer.get_used_cells()
+	walls_layer.clear()
+	walls_layer.set_cells_terrain_connect(cells, t.x, t.y)
+
+func retile_floor() -> void:
+	var t := find_terrain(floor_layer, "Floor")
+	var cells := floor_layer.get_used_cells()
+	floor_layer.clear()
+	floor_layer.set_cells_terrain_connect(cells, t.x, t.y)
 
 class BSPSplit:
 	var rect: Rect2i
@@ -244,6 +277,11 @@ func spawn_enemies() -> void:
 			enemies_left.erase(type)
 
 func add_nav_data() -> void:
+	for layer in [floor_layer, walls_layer]:
+		for c in layer.get_used_cells():
+			if layer.get_cell_tile_data(c) == null:
+				print(layer.name, " bad cell ", c, " atlas ", layer.get_cell_atlas_coords(c))
+				break
 	var polygon := NavigationPolygon.new()
 	polygon.agent_radius = 10.0
 	polygon.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
@@ -382,6 +420,8 @@ func _ready() -> void:
 			continue
 		seal_unused_exits()
 		wall_corridors()
+		retile_walls()
+		retile_floor()
 		add_nav_data()
 		spawn_player()
 		spawn_enemies()

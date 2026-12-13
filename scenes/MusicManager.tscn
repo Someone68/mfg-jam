@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://nn0q8fn5bj67"]
+
+[node name="MusicManager" type="Node2D" unique_id=1952545577]
+
+[node name="Music1" type="AudioStreamPlayer" parent="." unique_id=1561197446]
+
+[node name="Music2" type="AudioStreamPlayer" parent="." unique_id=1759438750]
