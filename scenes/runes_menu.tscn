@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://csdowu5qf3582"]
+
+[ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://theme.tres" id="1_ahrw1"]
+[ext_resource type="Script" uid="uid://cg20ce425q04y" path="res://scripts/runes_menu.gd" id="2_b2s0k"]
+[ext_resource type="StyleBox" uid="uid://m7xd3pii57hx" path="res://misc/panel_non_avail.tres" id="3_4q1ej"]
+[ext_resource type="Script" uid="uid://cemllqk7e2f05" path="res://scripts/weridpanel.gd" id="4_4q1ej"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q1ej"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[node name="RunesMenu" type="Control" unique_id=1708401332]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ahrw1")
+script = ExtResource("2_b2s0k")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2012265821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1112055925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1797361367]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1323052083]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Runes"
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=1124158194]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/Control" unique_id=1746844791]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 99.0
+offset_top = -5.0
+offset_right = 170.0
+offset_bottom = 28.0
+theme_override_styles/panel = ExtResource("3_4q1ej")
+script = ExtResource("4_4q1ej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/Panel" unique_id=1741985037]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control/Panel/VBoxContainer" unique_id=1034364176]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Upgrade 1"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/Panel/VBoxContainer" unique_id=215656100]
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 8
+text = "deal +50% damage
+take +50% damage"
+horizontal_alignment = 1
+
+[node name="Panel2" type="Panel" parent="MarginContainer/Control" unique_id=1569036316]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80.0
+offset_top = 35.0
+offset_right = 190.0
+offset_bottom = 68.0
+theme_override_styles/panel = ExtResource("3_4q1ej")
+script = ExtResource("4_4q1ej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/Panel2" unique_id=1549653688]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control/Panel2/VBoxContainer" unique_id=1327784144]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Upgrade 2"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/Panel2/VBoxContainer" unique_id=309447876]
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 8
+text = "shield break: +100% damage 
+-50% shield absorbption"
+horizontal_alignment = 1
+
+[node name="Panel3" type="Panel" parent="MarginContainer/Control" unique_id=1878622080]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 206.0
+offset_top = 71.0
+offset_right = 277.0
+offset_bottom = 114.0
+theme_override_styles/panel = ExtResource("3_4q1ej")
+script = ExtResource("4_4q1ej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/Panel3" unique_id=1290780923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control/Panel3/VBoxContainer" unique_id=568737657]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Upgrade 3b"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/Panel3/VBoxContainer" unique_id=1676777323]
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 8
+text = "under 50% health:
++50% attack speed
++50% run speed"
+horizontal_alignment = 1
+
+[node name="Panel4" type="Panel" parent="MarginContainer/Control" unique_id=569153253]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -10.0
+offset_top = 76.0
+offset_right = 110.0
+offset_bottom = 109.0
+theme_override_styles/panel = ExtResource("3_4q1ej")
+script = ExtResource("4_4q1ej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/Panel4" unique_id=135377171]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control/Panel4/VBoxContainer" unique_id=1054614003]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Upgrade 3a"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/Panel4/VBoxContainer" unique_id=1781908416]
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 8
+text = "no shields: +40% damage
+shield break: other shields break"
+horizontal_alignment = 1
+
+[node name="Panel5" type="Panel" parent="MarginContainer/Control" unique_id=984488366]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 77.0
+offset_top = 116.0
+offset_right = 197.0
+offset_bottom = 157.0
+theme_override_styles/panel = ExtResource("3_4q1ej")
+script = ExtResource("4_4q1ej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control/Panel5" unique_id=1221932477]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control/Panel5/VBoxContainer" unique_id=1564512238]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "CRANK TO 11!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/Panel5/VBoxContainer" unique_id=1945430467]
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 8
+text = "take damage or shield break:
+deal +300% damage
+pierce enemies"
+horizontal_alignment = 1
+
+[node name="Runes" type="Button" parent="." unique_id=1551675413]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 5.0
+offset_right = 315.0
+offset_bottom = 22.0
+theme = ExtResource("1_ahrw1")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_4q1ej")
+text = "RUNES"
+
+[connection signal="pressed" from="MarginContainer/Control/Panel" to="." method="_on_panel_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/Panel2" to="." method="_on_panel_2_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/Panel3" to="." method="_on_panel_3_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/Panel4" to="." method="_on_panel_4_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/Panel5" to="." method="_on_panel_5_pressed"]
+[connection signal="pressed" from="Runes" to="." method="_on_runes_pressed"]

@@ -43,3 +43,9 @@ func _process(_delta: float) -> void:
 				progressbar.value = lerpf(from, to, t)
 		else:
 			progressbar.value = float(gun.ammo) / float(gun.magazine_size) * 100
+
+@export var runes := preload("res://scenes/runes_menu.tscn")
+func _on_runes_pressed() -> void:
+	get_tree().get_first_node_in_group(&"player").get_parent().just_exited = true # TODO: fix
+	add_child(runes.instantiate())
+	get_tree().paused = true

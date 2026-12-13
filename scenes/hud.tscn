@@ -10,6 +10,18 @@
 [ext_resource type="Texture2D" uid="uid://c3at31pf80w3l" path="res://sprites/health_bar_layer2.png" id="7_0i1j5"]
 [ext_resource type="Texture2D" uid="uid://bqkkxjpqn3ug1" path="res://sprites/shield.png" id="9_0i1j5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i1j5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
 [node name="HUD" type="CanvasLayer" unique_id=1885864821]
 script = ExtResource("1_oo0fn")
 health_bar_texture = ExtResource("7_0i1j5")
@@ -125,3 +137,15 @@ grow_vertical = 0
 layout_mode = 2
 texture = ExtResource("9_0i1j5")
 stretch_mode = 1
+
+[node name="Runes" type="Button" parent="." unique_id=1889288309]
+offset_left = 270.0
+offset_top = 5.0
+offset_right = 315.0
+offset_bottom = 22.0
+theme = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_0i1j5")
+text = "RUNES"
+
+[connection signal="pressed" from="Runes" to="." method="_on_runes_pressed"]

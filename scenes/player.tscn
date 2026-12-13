@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c851mfwbnw8al" path="res://scenes/guns/errata.tscn" id="3_ur7pv"]
 [ext_resource type="Script" uid="uid://cs2v3ohc42wol" path="res://scripts/runes/rune.gd" id="4_smehm"]
 [ext_resource type="PackedScene" uid="uid://c0jvsnf24tvqv" path="res://scenes/camera.tscn" id="5_qlg0r"]
-[ext_resource type="Resource" uid="uid://cq3xsw4u8yx1s" path="res://resources/ammo_prospensity.tres" id="5_ur7pv"]
+[ext_resource type="Resource" uid="uid://b6h8nlawlsf5e" path="res://resources/pain_cycle.tres" id="5_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://md72ngppbh16" path="res://sprites/hand.png" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]

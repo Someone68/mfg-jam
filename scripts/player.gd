@@ -83,12 +83,12 @@ func get_cardinal(sprite: Node2D) -> Vector2:
 	return Vector2.from_angle(snappedf(direction.angle(), PI / 2)).round()
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("debug 1"):
-		print("debug 1 pressed; upgrading rune 1, 0 index")
-		upgrade_rune(runes[0], 0)
-	if Input.is_action_just_pressed("debug 2"):
-		print("debug 2 pressed; upgrading rune 1, 1 index")
-		upgrade_rune(runes[0], 1)
+	#if Input.is_action_just_pressed("debug 1"):
+		#print("debug 1 pressed; upgrading rune 1, 0 index")
+	#	upgrade_rune(runes[0], 0)
+	#if Input.is_action_just_pressed("debug 2"):
+#		print("debug 2 pressed; upgrading rune 1, 1 index")
+#		upgrade_rune(runes[0], 1)
 	
 	off_hand.visible = not gun.two_handed
 	dir = (get_global_mouse_position() - global_position).normalized()
