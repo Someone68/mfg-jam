@@ -12,8 +12,15 @@ class_name Level extends Node2D
 @export var wall_source := 0
 @export var wall_atlas := Vector2i(0, 0)
 @export var player: PackedScene
-@export var enemy: PackedScene = preload("res://scenes/enemies/enemy.tscn")
-@onready var enemy_count := 100
+@export var enemies: Array[Dictionary] = [{
+	"scene": preload("res://scenes/enemies/melee_enemy.tscn"),
+	"count": 5
+}, {
+	"scene": preload("res://scenes/enemies/sprinter_enemy.tscn"),
+	"count": 5
+}, {
+	"scene": preload("res://scenes/enemies/ranged_enemy.tscn"),
+	"count": 5 }]
 @onready var floor_layer: TileMapLayer = $Floor
 @onready var walls_layer: TileMapLayer = $Walls
 var room_sizes := {}
@@ -216,19 +223,25 @@ func spawn_player() -> void:
 	add_child(_player)
 	_player.global_position = marker.global_position
 
-func spawn_enemies(count: int) -> void:
+func spawn_enemies() -> void:
 	var valid_rooms: Array[Dictionary] = []
+	var enemies_left := enemies.duplicate()
 	for i in room_data.size():
 		if i != spawn_index and i != exit_index:
 			valid_rooms.append(room_data[i])
-	for i in range(count):
-		if valid_rooms.is_empty():
+	while true:
+		if valid_rooms.is_empty() or enemies_left.is_empty():
 			return
-		var _enemy := enemy.instantiate() as Enemy
+		var type: Dictionary = enemies_left.pick_random()
+		var _enemy := type.scene.instantiate() as Enemy
 		add_child(_enemy)
 		var random_room := randi_range(0, valid_rooms.size() - 1)
 		_enemy.global_position = floor_layer.to_global(floor_layer.map_to_local(valid_rooms[random_room]["rect"].get_center()))
 		valid_rooms.pop_at(random_room)
+		
+		type.count -= 1
+		if type.count <= 0:
+			enemies_left.erase(type)
 
 func add_nav_data() -> void:
 	var polygon := NavigationPolygon.new()
@@ -371,7 +384,7 @@ func _ready() -> void:
 		wall_corridors()
 		add_nav_data()
 		spawn_player()
-		spawn_enemies(enemy_count)
+		spawn_enemies()
 		return
 	push_error("level gen cooked")
 

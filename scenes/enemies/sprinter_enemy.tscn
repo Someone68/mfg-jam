@@ -7,8 +7,11 @@
 script = ExtResource("2_h8sph")
 speed_data = Array[Dictionary]([{
 "radius": 75,
-"speed": 110
+"speed": 105
 }, {
 "radius": 100,
 "speed": 75
 }])
+
+[node name="AttackCooldown" parent="." index="5" unique_id=41455724]
+wait_time = 2.0

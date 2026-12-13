@@ -22,6 +22,9 @@ func damage_player(amt : int = damage) -> void:
 func _physics_process(_delta: float) -> void:
 	if $Hitbox.overlaps_area(player.get_node("Hitbox")):
 		damage_player()
+	if $Hitbox.overlaps_area(player.get_node("Hitbox")) and $AttackCooldown.is_stopped():
+		$AttackCooldown.start()
+		damage_player(damage)
 	
 	ray.target_position = ray.to_local(player.get_node("Hitbox/CollisionShape2D").global_position)
 	if ray.is_colliding():

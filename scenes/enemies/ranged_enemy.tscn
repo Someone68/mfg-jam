@@ -16,7 +16,3 @@ range_data = Array[Dictionary]([{
 "radius": 200,
 "speed": 0
 }])
-
-[node name="AttackCooldown" type="Timer" parent="." index="5" unique_id=1172935212]
-wait_time = 0.5
-one_shot = true

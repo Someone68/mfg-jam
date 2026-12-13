@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://blm1a47eyq7gt"]
+
+[ext_resource type="Script" uid="uid://dmhkcurc8baot" path="res://scripts/level.gd" id="1_8iemx"]
+[ext_resource type="Script" uid="uid://b6hkh60a6pcn5" path="res://scripts/room_entry.gd" id="2_64w2a"]
+[ext_resource type="PackedScene" uid="uid://b32aqh4sx48gk" path="res://scenes/rooms/room.tscn" id="3_fpun6"]
+[ext_resource type="PackedScene" uid="uid://d1j74yqx6j7t4" path="res://scenes/rooms/room2.tscn" id="4_wc255"]
+[ext_resource type="PackedScene" uid="uid://bp73ykx763k1" path="res://scenes/rooms/room3.tscn" id="5_arp2o"]
+[ext_resource type="PackedScene" uid="uid://cux7a0behlq2a" path="res://scenes/rooms/room4.tscn" id="6_ux5qa"]
+[ext_resource type="PackedScene" uid="uid://75lf4hx360va" path="res://scenes/rooms/spawnpoint.tscn" id="7_82cfe"]
+[ext_resource type="PackedScene" uid="uid://n7y8nlcw3rtd" path="res://scenes/rooms/exitpoc.tscn" id="8_gunhw"]
+[ext_resource type="PackedScene" uid="uid://ds1c0s47hxp7b" path="res://scenes/player.tscn" id="9_8gofh"]
+[ext_resource type="PackedScene" uid="uid://bpwyow80hfw47" path="res://scenes/game_menu.tscn" id="10_h6wmr"]
+[ext_resource type="Texture2D" uid="uid://tt0pkwaljpqu" path="res://sprites/placeholder-tile.png" id="11_pqd0y"]
+[ext_resource type="TileSet" uid="uid://c33xuye6xk76w" path="res://misc/wall_tileset.tres" id="12_5k0ak"]
+
+[sub_resource type="Resource" id="Resource_82voi"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("3_fpun6")
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="Resource" id="Resource_eigtv"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("4_wc255")
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="Resource" id="Resource_vwlsr"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("5_arp2o")
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="Resource" id="Resource_16gvf"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("6_ux5qa")
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="Resource" id="Resource_78nqy"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("7_82cfe")
+min_count = 1
+max_count = 1
+type = 1
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="Resource" id="Resource_qv21c"]
+script = ExtResource("2_64w2a")
+scene = ExtResource("8_gunhw")
+min_count = 1
+max_count = 1
+type = 2
+metadata/_custom_type_script = "uid://b6hkh60a6pcn5"
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_eigtv"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bovvr"]
+texture = ExtResource("11_pqd0y")
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_eigtv")
+
+[sub_resource type="TileSet" id="TileSet_ftxyw"]
+navigation_layer_0/layers = 1
+custom_data_layer_0/name = "door"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = ""
+custom_data_layer_1/type = 0
+sources/0 = SubResource("TileSetAtlasSource_bovvr")
+
+[node name="Level" type="Node2D" unique_id=1591916309]
+y_sort_enabled = true
+script = ExtResource("1_8iemx")
+rooms = Array[ExtResource("2_64w2a")]([SubResource("Resource_82voi"), SubResource("Resource_eigtv"), SubResource("Resource_vwlsr"), SubResource("Resource_16gvf"), SubResource("Resource_78nqy"), SubResource("Resource_qv21c")])
+player = ExtResource("9_8gofh")
+game_menu = ExtResource("10_h6wmr")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=693467267]
+layer = -2477
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=87487780]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.039215688, 0.078431375, 1)
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1569155073]
+tile_set = SubResource("TileSet_ftxyw")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=413546233]
+y_sort_enabled = true
+tile_set = ExtResource("12_5k0ak")

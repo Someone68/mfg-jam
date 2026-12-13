@@ -23,9 +23,6 @@ func _physics_process(_delta: float) -> void:
 			DebugLayer.write_debug(0, str(dist), DebugLayer.ResetType.PHYSICS)
 			DebugLayer.write_debug(1, str(current_speed), DebugLayer.ResetType.PHYSICS)
 	
-	if $Hitbox.overlaps_area(player.get_node("Hitbox")):
-		damage_player(damage)
-	
 	collided = false
 	current_speed = default_speed
 	ray.target_position = ray.to_local(player.get_node("Hitbox/CollisionShape2D").global_position)

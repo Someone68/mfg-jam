@@ -7,7 +7,7 @@
 size = Vector2(12, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b23ex"]
-size = Vector2(12, 20)
+size = Vector2(16, 20)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1790052459]
 collision_layer = 2
@@ -39,3 +39,7 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=227789827]
 shape = SubResource("RectangleShape2D_b23ex")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=41455724]
+wait_time = 0.5
+one_shot = true

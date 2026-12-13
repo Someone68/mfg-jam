@@ -5,3 +5,6 @@
 
 [node name="MeleeEnemy" unique_id=1790052459 instance=ExtResource("1_l188l")]
 script = ExtResource("2_ru65g")
+
+[node name="AttackCooldown" parent="." index="5" unique_id=41455724]
+wait_time = 2.0
