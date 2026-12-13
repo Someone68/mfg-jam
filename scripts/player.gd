@@ -102,7 +102,9 @@ func _process(_delta: float) -> void:
 		var data = OFF_HAND[sprite_dir]
 		var p: Vector2 = data[0]
 		if lookdir == Vector2.LEFT: p.x = -p.x
-		if state == PlayerState.RUN: p.y -= $AnimatedSprite2D.frame % 2
+		if state == PlayerState.RUN: 
+			p.y -= $AnimatedSprite2D.frame % 2
+			MusicManager.play_sfx(preload("res://sounds/sfx/footsteps.mp3"), 1)
 		off_hand.position = p
 		off_hand.show_behind_parent = data[1]
 	var behind := lookdir == Vector2.UP
