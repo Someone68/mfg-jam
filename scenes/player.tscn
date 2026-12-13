@@ -247,7 +247,7 @@ position_smoothing_speed = 7.0
 
 [node name="GunPoint" type="Marker2D" parent="." unique_id=1277247760]
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=359829821]
+[node name="Hitbox" type="Area2D" parent="." unique_id=359829821 groups=["player"]]
 position = Vector2(0, -10)
 collision_layer = 8
 collision_mask = 0
