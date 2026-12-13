@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b32aqh4sx48gk" path="res://scenes/rooms/room.tscn" id="5_tjq4n"]
 [ext_resource type="PackedScene" uid="uid://75lf4hx360va" path="res://scenes/rooms/spawnpoint.tscn" id="7_78nqy"]
 [ext_resource type="PackedScene" uid="uid://n7y8nlcw3rtd" path="res://scenes/rooms/exitpoc.tscn" id="8_eigtv"]
-[ext_resource type="PackedScene" uid="uid://blblit5wp1qhq" path="res://scenes/enemies/sprinter_enemy.tscn" id="10_oclkm"]
+[ext_resource type="PackedScene" uid="uid://cp83vf50xucho" path="res://scenes/enemies/ranged_enemy.tscn" id="10_oclkm"]
 [ext_resource type="PackedScene" uid="uid://bpwyow80hfw47" path="res://scenes/game_menu.tscn" id="10_qgdy2"]
 
 [sub_resource type="Resource" id="Resource_82voi"]

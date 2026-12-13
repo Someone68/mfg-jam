@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cp83vf50xucho"]
+
+[ext_resource type="PackedScene" uid="uid://bdyudinno53um" path="res://scenes/enemies/enemy.tscn" id="1_tegwr"]
+[ext_resource type="Script" uid="uid://5wy7y75244cd" path="res://scripts/enemies/ranged_enemy.gd" id="2_k7uv6"]
+[ext_resource type="PackedScene" uid="uid://cbhl5f4slhy0o" path="res://scenes/bullet.tscn" id="3_d5ppq"]
+
+[node name="RangedEnemy" unique_id=1790052459 instance=ExtResource("1_tegwr")]
+script = ExtResource("2_k7uv6")
+bullet = ExtResource("3_d5ppq")
+range_data = Array[Dictionary]([{
+"dir": -1,
+"radius": 100,
+"speed": 25
+}, {
+"dir": 0,
+"radius": 200,
+"speed": 0
+}])
+
+[node name="AttackCooldown" type="Timer" parent="." index="5" unique_id=1172935212]
+wait_time = 0.5
+one_shot = true

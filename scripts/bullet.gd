@@ -24,8 +24,9 @@ func _physics_process(delta: float):
 		if hit:
 			step = hit.position - global_position
 			stopped = true
-			if hit.collider.get_parent() is Enemy:
-				hit.collider.get_parent().take_damage(damage)
+			var target: Node2D = hit.collider.get_parent()
+			if target != null and target.has_method(&"take_damage"):
+				target.take_damage(damage)
 		global_position += step
 		traveled += step.length()
 	else:
