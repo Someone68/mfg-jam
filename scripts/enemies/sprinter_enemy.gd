@@ -14,6 +14,6 @@ extends Enemy
 func _physics_process(_delta: float) -> void:
 	current_speed = default_speed
 	for dict in speed_data:
-		if dict["speed"] > current_speed and $Hitbox.global_position.distance_to(player.get_node("Hitbox").global_position) < dict["radius"]:
+		if dict["speed"] > current_speed and $Hitbox.global_position.distance_to(player.get_node(^"Hitbox").global_position) < dict["radius"]:
 			current_speed = dict["speed"]
 	super(_delta)

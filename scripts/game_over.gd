@@ -4,12 +4,12 @@ extends Control
 
 func _on_select_menu_button_pressed(button: PanelButton) -> void:
 	match button.name:
-		"Play Again":
+		"PlayAgain":
 			Gamemgr.start()
 		"Options":
 			add_child(options_menu.instantiate())
 			$MarginContainer.hide()
-		"Main Menu":
+		"MainMenu":
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func _ready():
