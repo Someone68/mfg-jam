@@ -16,3 +16,4 @@ range_data = Array[Dictionary]([{
 "radius": 200,
 "speed": 0
 }])
+bullet_speed = 200

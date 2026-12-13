@@ -13,6 +13,7 @@ class_name RangedEnemy extends Enemy
 		"dir": 0
 	}
 ]
+@export var bullet_speed := 200
 var collided := false
 
 # override physics process
@@ -61,7 +62,7 @@ func shoot() -> void:
 		$AttackCooldown.start()
 		var b = bullet.instantiate()
 		b.global_position = global_position
-		b.velocity = (ray.to_global(ray.target_position) - ray.global_position).normalized() * 900.0
+		b.velocity = (ray.to_global(ray.target_position) - ray.global_position).normalized() * bullet_speed
 		b.damage = damage
 		b.wall_mask = 1 | 8
 		get_tree().current_scene.add_child(b)
