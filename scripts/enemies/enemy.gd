@@ -11,9 +11,20 @@ class_name Enemy
 @export var damage_stun_time := 0.05
 var damage_stun_timer := 0.0
 var current_speed := default_speed
+var flash_tween: Tween
 
 func _ready() -> void:
 	ray.add_exception($Hitbox)
+
+func flash_white() -> void:
+	if flash_tween:
+		flash_tween.kill()
+	$Sprite2D.material.set_shader_parameter("flash_amount", 1.0)
+	flash_tween = create_tween()
+	flash_tween.tween_method(
+		func(v): $Sprite2D.material.set_shader_parameter("flash_amount", v),
+		1.0, 0.0, 0.15
+	)
 
 func damage_player(amt : int = damage) -> void:
 	var ctx = DamageContext.new()
@@ -47,6 +58,7 @@ func take_damage(damage_taken: DamageContext):
 	if health <= 0:
 		queue_free()
 		return
+	flash_white()
 	
 	var label := Label.new()
 	label.position = Vector2([randi_range(-12, -8), randi_range(8, 12)].pick_random(), randi_range(-25, -15))
