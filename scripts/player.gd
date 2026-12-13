@@ -113,10 +113,8 @@ func take_damage(damage: DamageContext):
 	label.add_theme_color_override(&"font_color", Color(1, 0, 0, 1))
 	add_child(label)
 	
-	for i in range(6):
-		await get_tree().create_timer(0.05).timeout
-		if is_instance_valid(label):
-			label.global_position -= Vector2(0, -1)
-			label.remove_theme_color_override(&"font_color")
-			label.add_theme_color_override(&"font_color", Color(1 - i / 20.0, 0.0, 0.0, 1.0))
+	var tween := label.create_tween().set_parallel()
+	tween.tween_property(label, ^"global_position", label.global_position + Vector2(0, 6), 0.3)
+	tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0.0, 0.0, 0.4), 0.3).from(Color(1.0, 0.0, 0.0))
+	await tween.finished
 	label.queue_free()
