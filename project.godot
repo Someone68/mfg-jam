@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Gamemgr="*uid://c50gj8d3tnw2t"
 DebugLayer="*uid://503unxj5u70h"
+CursorLayer="*uid://3xq4i43n6txj"
 
 [display]
 
