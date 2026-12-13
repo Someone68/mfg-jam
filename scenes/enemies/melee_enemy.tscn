@@ -12,6 +12,7 @@ size = Vector2(27, 24)
 
 [node name="MeleeEnemy" unique_id=1790052459 instance=ExtResource("1_l188l")]
 script = ExtResource("2_ru65g")
+health = 500
 damage = 40
 
 [node name="Sprite2D" parent="." index="0" unique_id=950325764]
