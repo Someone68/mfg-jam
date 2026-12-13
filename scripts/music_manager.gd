@@ -1,7 +1,7 @@
 extends Node
 
-@onready var  music1: AudioStreamPlayer = $Music1
-@onready var  music2: AudioStreamPlayer = $Music2
+@onready var music1: AudioStreamPlayer = $Music1
+@onready var music2: AudioStreamPlayer = $Music2
 
 var active_player: AudioStreamPlayer
 var transitioning:= false
