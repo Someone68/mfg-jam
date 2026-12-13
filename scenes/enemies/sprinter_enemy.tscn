@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://bdyudinno53um" path="res://scenes/enemies/enemy.tscn" id="1_moqsh"]
 [ext_resource type="Script" uid="uid://hv3ylb0bwfs0" path="res://scripts/enemies/sprinter_enemy.gd" id="2_h8sph"]
+[ext_resource type="Texture2D" uid="uid://cp7dntniu0bhe" path="res://sprites/critter-Sheet.png" id="3_ft0vh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ft0vh"]
+size = Vector2(19, 20)
 
 [node name="SprinterEnemy" unique_id=1790052459 instance=ExtResource("1_moqsh")]
 script = ExtResource("2_h8sph")
@@ -12,3 +16,14 @@ speed_data = Array[Dictionary]([{
 "radius": 100,
 "speed": 75
 }])
+
+[node name="Sprite2D" parent="." index="0" unique_id=950325764]
+position = Vector2(-0.5, -10.500001)
+scale = Vector2(0.95, 0.9499999)
+texture = ExtResource("3_ft0vh")
+hframes = 4
+vframes = 3
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(805365630) index="0" unique_id=227789827]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_ft0vh")

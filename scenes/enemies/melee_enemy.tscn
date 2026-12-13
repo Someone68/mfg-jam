@@ -2,9 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://bdyudinno53um" path="res://scenes/enemies/enemy.tscn" id="1_l188l"]
 [ext_resource type="Script" uid="uid://h3fl7xioibw" path="res://scripts/enemies/melee_enemy.gd" id="2_ru65g"]
+[ext_resource type="Texture2D" uid="uid://djcxi1ejt8kp6" path="res://sprites/pickaxer-Sheet.png" id="3_ghbxi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghbxi"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1gin"]
+size = Vector2(27, 24)
 
 [node name="MeleeEnemy" unique_id=1790052459 instance=ExtResource("1_l188l")]
 script = ExtResource("2_ru65g")
+damage = 40
 
-[node name="AttackCooldown" parent="." index="5" unique_id=41455724]
-wait_time = 1.0
+[node name="Sprite2D" parent="." index="0" unique_id=950325764]
+position = Vector2(-0.20689696, -9.931034)
+scale = Vector2(0.86206895, 0.86206895)
+texture = ExtResource("3_ghbxi")
+hframes = 4
+vframes = 3
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1539359538]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_ghbxi")
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(805365630) index="0" unique_id=227789827]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_c1gin")
