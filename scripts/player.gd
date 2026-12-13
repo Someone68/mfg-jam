@@ -96,13 +96,10 @@ func gain_shields(amt: int) -> void:
 	shields = clampi(shields + amt, 0, max_shields)
 
 func take_damage(damage: DamageContext):
-	if $Cooldown.is_stopped():
-		$Cooldown.start()
-		
-		for r in runes: r.on_damage_taken(self, damage)
-		if shields > 0:
-			shields -= 1
-			return
-		health -= damage.amount
-		if health <= 0:
-			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	for r in runes: r.on_damage_taken(self, damage)
+	if shields > 0:
+		shields -= 1
+		return
+	health -= damage.amount
+	if health <= 0:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

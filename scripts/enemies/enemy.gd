@@ -20,8 +20,6 @@ func damage_player(amt : int = damage) -> void:
 	player.take_damage(ctx)
 
 func _physics_process(_delta: float) -> void:
-	if $Hitbox.overlaps_area(player.get_node("Hitbox")):
-		damage_player()
 	if $Hitbox.overlaps_area(player.get_node("Hitbox")) and $AttackCooldown.is_stopped():
 		$AttackCooldown.start()
 		damage_player(damage)
