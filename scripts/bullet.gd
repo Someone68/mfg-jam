@@ -1,10 +1,11 @@
-extends Area2D
+class_name Bullet extends Area2D
 
 var damage: int
 var lifetime := 4.0
 var velocity := Vector2.ZERO
 var traveled := 0.0
 @export var tracer_length := 20.0
+@export var player : Player
 @export_flags_2d_physics var wall_mask := 1 | 4
 var stopped := false
 
@@ -25,8 +26,13 @@ func _physics_process(delta: float):
 			step = hit.position - global_position
 			stopped = true
 			var target: Node2D = hit.collider.get_parent()
+			if player and target is Enemy: for r in player.runes: r.on_bullet_hit(player, self, target)
 			if target != null and target.has_method(&"take_damage"):
-				target.take_damage(damage)
+				var ctx = DamageContext.new()
+				ctx.amount = damage
+				ctx.source = player
+				ctx.shield_broken = false
+				target.take_damage(ctx)
 		global_position += step
 		traveled += step.length()
 	else:

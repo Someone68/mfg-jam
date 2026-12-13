@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Testrune" format=3 uid="uid://dktwwxe4oyu28"]
+
+[ext_resource type="Script" uid="uid://xudn7rm3qr1y" path="res://scripts/runes/testrune.gd" id="1_jbxrh"]
+
+[resource]
+script = ExtResource("1_jbxrh")
+metadata/_custom_type_script = "uid://xudn7rm3qr1y"

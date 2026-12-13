@@ -10,10 +10,12 @@ var just_exited := false
 var guns: Array[Node2D] = []
 var gun_index := 0
 var gun: Node2D
-@export var max_shields := 8
+@export var max_shields := 7
 @export var max_health := 200
 var shields := 2
 var health := 200
+
+@export var runes: Array[Rune] = []
 
 func _ready() -> void:
 	$HUD.player = self
@@ -90,12 +92,17 @@ func _physics_process(_delta: float) -> void:
 	velocity = input_direction * speed
 	move_and_slide()
 
-func take_damage(damage_amt: int):
+func gain_shields(amt: int) -> void:
+	shields = clampi(shields + amt, 0, max_shields)
+
+func take_damage(damage: DamageContext):
 	if $Cooldown.is_stopped():
 		$Cooldown.start()
+		
+		for r in runes: r.on_damage_taken(self, damage)
 		if shields > 0:
 			shields -= 1
 			return
-		health -= damage_amt
+		health -= damage.amount
 		if health <= 0:
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

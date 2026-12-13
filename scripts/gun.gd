@@ -15,7 +15,13 @@ extends Node2D
 @export var shoulder := Vector2(-1, -9)
 @export var two_handed := false
 @export var pullout_time := 0.5
-var reloading := false
+@export var player : Player
+var reloading := false:
+	set(value):
+		if value == reloading: return
+		reloading = value
+		if reloading: reload_started.emit()
+		else: reload_finished.emit()
 var ammo := 0
 var aim_dir := Vector2.RIGHT
 var aiming_left := false
@@ -23,6 +29,9 @@ var firing_timer := 0.0
 var reload_timer := 0.0
 var pullout_timer := 0.0
 const STEPS = 16
+
+signal reload_started
+signal reload_finished
 
 @export var GRIP := Vector2(11, 19)
 @export var MUZZLE_PX : Array[Vector2] = [
@@ -34,6 +43,8 @@ const STEPS = 16
 ]
 
 func _ready():
+	if get_node_or_null("../") != null: player = get_node_or_null("../")
+	else: push_error("no player found; will crash on shoot!")
 	ammo = magazine_size
 	if reload_amount == -1: reload_amount = magazine_size
 	gun.animation = "aim"
@@ -96,6 +107,7 @@ func shoot() -> bool:
 	if reloading:
 		reloading = false
 		reload_timer = 0.0
+	
 	var mouse = get_global_mouse_position()
 	var from = $GunSprite/Muzzle.global_position
 	var d = mouse - from
@@ -108,6 +120,9 @@ func shoot() -> bool:
 	b.global_position = from
 	b.velocity = d.normalized() * bullet_spd
 	b.damage = damage
+	b.player = player
+	for r in player.runes:
+		r.on_shoot(player, b)
 	get_tree().current_scene.add_child(b)
 	firing_timer = fire_delay
 	ammo -= 1

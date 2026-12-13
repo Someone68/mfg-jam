@@ -1,4 +1,4 @@
-extends Enemy
+class_name RangedEnemy extends Enemy
 
 @export var bullet := preload("res://scenes/bullet.tscn")
 @export var range_data: Array[Dictionary] = [
@@ -24,7 +24,7 @@ func _physics_process(_delta: float) -> void:
 			DebugLayer.write_debug(1, str(current_speed), DebugLayer.ResetType.PHYSICS)
 	
 	if $Hitbox.overlaps_area(player.get_node("Hitbox")):
-		player.take_damage(damage)
+		damage_player(damage)
 	
 	collided = false
 	current_speed = default_speed

@@ -12,9 +12,16 @@ var current_speed := default_speed
 func _ready() -> void:
 	ray.add_exception($Hitbox)
 
+func damage_player(amt : int = damage) -> void:
+	var ctx = DamageContext.new()
+	ctx.amount = amt
+	ctx.source = self
+	ctx.shield_broken = player.shields > 0
+	player.take_damage(ctx)
+
 func _physics_process(_delta: float) -> void:
 	if $Hitbox.overlaps_area(player.get_node("Hitbox")):
-		player.take_damage(damage)
+		damage_player()
 	
 	ray.target_position = ray.to_local(player.get_node("Hitbox/CollisionShape2D").global_position)
 	if ray.is_colliding():
@@ -26,7 +33,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = - (global_position - nav.get_next_path_position()).normalized() * current_speed
 	move_and_slide()
 
-func take_damage(damage_amt: int):
-	health -= damage_amt
+func take_damage(damage_taken: DamageContext):
+	health -= damage_taken.amount
 	if health <= 0:
 		queue_free()
