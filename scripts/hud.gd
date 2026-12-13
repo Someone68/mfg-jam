@@ -17,8 +17,8 @@ func _process(_delta: float) -> void:
 	if player != null:
 		if player.shields > 0: health_bar.texture_progress = shield_bar_texture
 		else: health_bar.texture_progress = health_bar_texture
-		health_label.text = "%s/%s" % [player.health, player.max_health]
-		health_bar.value = float(player.health) / player.max_health * 100
+		health_label.text = "%s/%s" % [player.health, player.max_health_derived]
+		health_bar.value = float(player.health) / player.max_health_derived * 100
 		shield_indicator.custom_minimum_size.x = 6 * player.shields
 		shield_indicator.custom_maximum_size.x = 6 * player.shields
 	if gun != null:

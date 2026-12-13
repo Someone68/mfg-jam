@@ -5,6 +5,7 @@ extends Node2D
 @export var bullet : PackedScene
 @export var bullet_spd := 900.0
 @export var fire_delay := 0.15
+var fire_delay_derived := -1.0
 @export var semi_auto := true 
 @export var magazine_size := 12
 @export var reload_time := 1.5
@@ -21,7 +22,6 @@ var reloading := false:
 		if value == reloading: return
 		reloading = value
 		if reloading: reload_started.emit()
-		else: reload_finished.emit()
 var ammo := 0
 var aim_dir := Vector2.RIGHT
 var aiming_left := false
@@ -31,7 +31,6 @@ var pullout_timer := 0.0
 const STEPS = 16
 
 signal reload_started
-signal reload_finished
 
 @export var GRIP := Vector2(11, 19)
 @export var MUZZLE_PX : Array[Vector2] = [
@@ -42,9 +41,15 @@ signal reload_finished
 	Vector2(6, 6),   # 90°
 ]
 
+func _start_reload_rune() -> void:
+	for r in player.runes: r.on_reload_start(player)
+func _end_reload_rune() -> void:
+	for r in player.runes: r.on_reload_end(player)
+
 func _ready():
 	if get_node_or_null("../") != null: player = get_node_or_null("../")
 	else: push_error("no player found; will crash on shoot!")
+	reload_started.connect(_start_reload_rune)
 	ammo = magazine_size
 	if reload_amount == -1: reload_amount = magazine_size
 	gun.animation = "aim"
@@ -54,6 +59,7 @@ func _ready():
 	gun.stop()
 
 func _process(delta: float) -> void:
+	fire_delay_derived = Util.apply_mods(fire_delay, Util.get_mods(player.runes, "firerate_modifier"))
 	firing_timer = max(0, firing_timer - delta)
 	reload_timer = max(0, reload_timer - delta)
 	pullout_timer = max(0, pullout_timer - delta)
@@ -92,7 +98,7 @@ func start_draw() -> void:
 func is_drawing() -> bool:
 	return pullout_timer > 0.0
 
-func reload():
+func reload() -> void:
 	if is_drawing(): return
 	if ammo == magazine_size or reloading: return
 	reload_timer = reload_time
@@ -124,16 +130,19 @@ func shoot() -> bool:
 	b.height = feet_y - from.y
 	b.origin_height = feet_y - global_position.y
 	b.velocity = d.normalized() * bullet_spd
-	b.damage = damage
+	b.damage = Util.apply_mods(damage, Util.get_mods(player.runes, "damage_modifier"))
 	b.player = player
 	for r in player.runes:
 		r.on_shoot(player, b)
 	get_tree().current_scene.add_child(b)
-	firing_timer = fire_delay
+	firing_timer = fire_delay_derived
 	ammo -= 1
 	return true
 
 func on_reload_finish() -> void:
 	ammo = min(magazine_size, ammo + reload_amount)
 	reloading = false
-	if not ammo == magazine_size: reload()
+	if not ammo == magazine_size:
+		reload()
+	else:
+		_end_reload_rune()

@@ -61,6 +61,7 @@ func take_damage(damage_taken: DamageContext):
 	if damage_stun:
 		damage_stun_timer = damage_stun_time
 	if health <= 0:
+		for r in player.runes: r.on_kill(player, self)
 		queue_free()
 		return
 	flash_white()

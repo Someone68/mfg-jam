@@ -12,9 +12,17 @@ var gun_index := 0
 var gun: Node2D
 @export var max_shields := 7
 @export var max_health := 200
+@export var max_health_derived := -1
 var shields := 2
 var health := 200
 
+@export_range(0.0, 100.0) var damage_modifier := 0
+@export_range(0.0, 100.0) var mvmt_speed_modifier := 0
+@export_range(0.0, 100.0) var firerate_modifier := 0
+@export_range(0.0, 100.0) var max_health_modifier := 0
+@export_range(0.0, 100.0) var damage_taken_modifier := 0
+@export_range(0.0, 100.0) var damage_block_chance := 0
+@export var reload_time_add := 0.0
 @export var runes: Array[Rune] = []
 
 func _ready() -> void:
@@ -88,35 +96,55 @@ func _physics_process(_delta: float) -> void:
 	if just_exited:
 		just_exited = false
 	
+	max_health_derived = round(Util.apply_mods(max_health, Util.get_mods(runes, "max_health_modifier")))
+	
 	if Input.is_action_just_pressed(&"reload"): gun.reload()
 	if Input.is_action_just_pressed(&"weapon_1") and gun_index != 0: equip(0)
 	if Input.is_action_just_pressed(&"weapon_2") and gun_index != 1: equip(1)
-	velocity = input_direction * speed
+	velocity = input_direction * Util.apply_mods(speed, Util.get_mods(runes, "mvmt_speed_modifier"))
 	move_and_slide()
 
 func gain_shields(amt: int) -> void:
 	shields = clampi(shields + amt, 0, max_shields)
 
+func heal(heal_amt: int):
+	health = clampi(health + heal_amt, 0, max_health_derived)
+
 func take_damage(damage: DamageContext):
-	for r in runes: r.on_damage_taken(self, damage)
-	if shields > 0:
+	var block_chance = Util.get_mods_sum(runes, "damage_block_chance") / 100
+	var modified_damage : int = round(Util.apply_mods(damage.amount, Util.get_mods(runes, "damage_taken_modifier")))
+	var blocked = false
+	var shield_used = false
+	if randf() < block_chance:
+		blocked = true
+	elif shields > 0:
 		shields -= 1
-		return
-	health -= damage.amount
-	if health <= 0:
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-		return
-	
+		shield_used = true
+	else:
+		health -= modified_damage
+		if health <= 0:
+			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+			return
+		
 	var label := Label.new()
+	label.z_index = 64
 	label.position = Vector2([randi_range(-12, -8), randi_range(8, 12)].pick_random(), randi_range(-25, -15))
-	label.text = str(damage.amount)
+	label.text = "NULLIFIED" if blocked else "BROKEN" if shield_used else str(modified_damage)
 	label.theme = preload("res://theme.tres")
 	label.add_theme_font_size_override(&"font_size", 8)
-	label.add_theme_color_override(&"font_color", Color(1, 0, 0, 1))
+	label.add_theme_color_override(&"font_color", Color(1, 0, 1, 1) if blocked else Color(1, 1, 0) if shield_used else Color(1, 0, 0, 1))
 	add_child(label)
 	
 	var tween := label.create_tween().set_parallel()
 	tween.tween_property(label, ^"global_position", label.global_position + Vector2(0, 6), 0.3)
-	tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0.0, 0.0, 0.4), 0.3).from(Color(1.0, 0.0, 0.0))
+	if blocked:
+		tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0.0, 0.75, 0.4), 0.3).from(Color(1.0, 0.0, 1.0))
+	elif shield_used:
+		tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0.8, 0, 0.4), 0.3).from(Color(1.0, 1.0, 0.0))
+	else:
+		tween.tween_property(label, ^"theme_override_colors/font_color", Color(0.75, 0, 0, 0.4), 0.3).from(Color(1.0, 0.0, 0.0))
 	await tween.finished
 	label.queue_free()
+	
+	damage.amount = 0 if blocked else modified_damage
+	for r in runes: r.on_damage_taken(self, damage)
