@@ -91,11 +91,9 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage_amt: int):
-	if $Cooldown.is_stopped():
-		$Cooldown.start()
-		if shields > 0:
-			shields -= 1
-			return
-		health -= damage_amt
-		if health <= 0:
-			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	if shields > 0:
+		shields -= 1
+		return
+	health -= damage_amt
+	if health <= 0:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

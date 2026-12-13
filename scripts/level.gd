@@ -12,7 +12,7 @@ class_name Level extends Node2D
 @export var wall_source := 0
 @export var wall_atlas := Vector2i(0, 0)
 @export var player: PackedScene
-@export var enemy: PackedScene = preload("res://scenes/enemies/enemy.tscn")
+@export var enemies: Array[PackedScene] = [preload("res://scenes/enemies/melee_enemy.tscn"), preload("res://scenes/enemies/sprinter_enemy.tscn"), preload("res://scenes/enemies/ranged_enemy.tscn"), ]
 @onready var enemy_count := 100
 @onready var floor_layer: TileMapLayer = $Floor
 @onready var walls_layer: TileMapLayer = $Walls
@@ -224,7 +224,7 @@ func spawn_enemies(count: int) -> void:
 	for i in range(count):
 		if valid_rooms.is_empty():
 			return
-		var _enemy := enemy.instantiate() as Enemy
+		var _enemy := enemies.pick_random().instantiate() as Enemy
 		add_child(_enemy)
 		var random_room := randi_range(0, valid_rooms.size() - 1)
 		_enemy.global_position = floor_layer.to_global(floor_layer.map_to_local(valid_rooms[random_room]["rect"].get_center()))
