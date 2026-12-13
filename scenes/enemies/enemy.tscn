@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdyudinno53um"]
 
 [ext_resource type="Script" uid="uid://dykitl47udpsv" path="res://scripts/enemies/enemy.gd" id="1_md0e3"]
+[ext_resource type="Material" uid="uid://ilodnr7lnse0" path="res://shaders/flash.tres" id="2_38ino"]
 [ext_resource type="Texture2D" uid="uid://djbbmgcxv512k" path="res://sprites/player-placeholder.png" id="3_nenq2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eln1"]
@@ -14,8 +15,10 @@ collision_layer = 2
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_md0e3")
+health = 300
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=950325764]
+material = ExtResource("2_38ino")
 position = Vector2(0, -10)
 texture = ExtResource("3_nenq2")
 
@@ -41,5 +44,4 @@ collision_mask = 8
 shape = SubResource("RectangleShape2D_b23ex")
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=41455724]
-wait_time = 0.5
 one_shot = true

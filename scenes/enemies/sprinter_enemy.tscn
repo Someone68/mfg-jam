@@ -12,6 +12,3 @@ speed_data = Array[Dictionary]([{
 "radius": 100,
 "speed": 75
 }])
-
-[node name="AttackCooldown" parent="." index="5" unique_id=41455724]
-wait_time = 2.0

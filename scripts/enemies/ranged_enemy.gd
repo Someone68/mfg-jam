@@ -18,12 +18,6 @@ var collided := false
 
 # override physics process
 func _physics_process(_delta: float) -> void:
-	if OS.is_debug_build():
-		var dist: int = $Hitbox.global_position.distance_to(player.get_node("Hitbox").global_position)
-		if DebugLayer.get_debug(0) == "" or dist < int(DebugLayer.get_debug(0)):
-			DebugLayer.write_debug(0, str(dist), DebugLayer.ResetType.PHYSICS)
-			DebugLayer.write_debug(1, str(current_speed), DebugLayer.ResetType.PHYSICS)
-	
 	collided = false
 	current_speed = default_speed
 	ray.target_position = ray.to_local(player.get_node("Hitbox/CollisionShape2D").global_position)
