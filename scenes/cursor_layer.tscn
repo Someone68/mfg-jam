@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ctn8fsvr3mml3" path="res://sprites/crosshair.png" id="1_ics4s"]
 
 [node name="CursorLayer" type="CanvasLayer" unique_id=15930729]
+process_mode = 3
 layer = 128
 script = ExtResource("1_c6dt7")
 
