@@ -102,7 +102,9 @@ func _process(_delta: float) -> void:
 		var data = OFF_HAND[sprite_dir]
 		var p: Vector2 = data[0]
 		if lookdir == Vector2.LEFT: p.x = -p.x
-		if state == PlayerState.RUN: p.y -= $AnimatedSprite2D.frame % 2
+		if state == PlayerState.RUN: 
+			p.y -= $AnimatedSprite2D.frame % 2
+			MusicManager.play_sfx(preload("res://sounds/sfx/footsteps.mp3"), 1)
 		off_hand.position = p
 		off_hand.show_behind_parent = data[1]
 	var behind := lookdir == Vector2.UP
@@ -168,7 +170,7 @@ func take_damage(damage: DamageContext) -> void:
 	_emit(&"on_damage_taken", [damage])
 
 	if health <= 0:
-		get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
+		get_tree().change_scene_to_file.call_deferred("res://scenes/game_over.tscn")
 
 func _spawn_damage_label(blocked: bool, shield_used: bool, amount: int) -> void:
 	var label := Label.new()

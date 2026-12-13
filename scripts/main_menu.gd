@@ -13,4 +13,4 @@ func _on_select_menu_button_pressed(button: PanelButton) -> void:
 			get_tree().quit()
 			
 func _ready():
-	MusicManager.change_music(preload("res://sounds/MFG_GJ2-final-v2.mp3"))
+	MusicManager.change_music(preload("res://sounds/menu type beat.mp3"))

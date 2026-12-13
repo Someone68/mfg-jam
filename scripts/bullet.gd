@@ -34,6 +34,7 @@ func _physics_process(delta: float):
 			hit_target(hit.collider)
 		global_position += step
 		traveled += step.length()
+		MusicManager.play_sfx(preload("res://sounds/sfx/pistol-shot.mp3"))
 	else:
 		tracer_length -= velocity.length() * delta
 		if tracer_length <= 0:

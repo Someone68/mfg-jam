@@ -258,7 +258,7 @@ func spawn_player() -> void:
 
 func spawn_enemies() -> void:
 	var valid_rooms: Array[Dictionary] = []
-	var enemies_left := enemies.duplicate()
+	var enemies_left := enemies.duplicate(true)
 	for i in room_data.size():
 		if i != spawn_index and i != exit_index:
 			valid_rooms.append(room_data[i])
