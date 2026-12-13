@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwwqtcebk1gvd"]
 
 [ext_resource type="Theme" uid="uid://c7fiibla6a2su" path="res://theme.tres" id="1_wqhvx"]
+[ext_resource type="Script" uid="uid://2ifmfci7t2yd" path="res://scripts/game_over.gd" id="2_racf3"]
 [ext_resource type="PackedScene" uid="uid://bo4tye7iv7pqv" path="res://scenes/panel_button.tscn" id="2_tbwuq"]
 
 [node name="Control" type="Control" unique_id=17654157]
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_wqhvx")
+script = ExtResource("2_racf3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1354657600]
 layout_mode = 1
