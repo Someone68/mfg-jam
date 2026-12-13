@@ -9,22 +9,27 @@ class_name Enemy
 @onready var ray := $RayCast2D as RayCast2D
 @export var damage_stun := true
 @export var damage_stun_time := 0.05
+@export var flash_shader : Shader
 var damage_stun_timer := 0.0
 var current_speed := default_speed
 var flash_tween: Tween
 
 func _ready() -> void:
 	ray.add_exception($Hitbox)
+	var flashmat = ShaderMaterial.new()
+	flashmat.shader = flash_shader
+	$Sprite2D.material = flashmat
 
 func flash_white() -> void:
 	if flash_tween:
 		flash_tween.kill()
-	$Sprite2D.material.set_shader_parameter("flash_amount", 1.0)
-	flash_tween = create_tween()
-	flash_tween.tween_method(
-		func(v): $Sprite2D.material.set_shader_parameter("flash_amount", v),
-		1.0, 0.0, 0.15
-	)
+	if (get_node_or_null("Sprite2D")):
+		$Sprite2D.material.set_shader_parameter("flash_amount", 1.0)
+		flash_tween = create_tween()
+		flash_tween.tween_method(
+			func(v): $Sprite2D.material.set_shader_parameter("flash_amount", v),
+			1.0, 0.0, 0.15
+		)
 
 func damage_player(amt : int = damage) -> void:
 	var ctx = DamageContext.new()
