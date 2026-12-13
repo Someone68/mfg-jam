@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="AmmoProspensity" format=3 uid="uid://cq3xsw4u8yx1s"]
+
+[ext_resource type="Script" uid="uid://b036auekdudr2" path="res://scripts/runes/ammo_prospensity/ammo_prospensity.gd" id="1_r2g5d"]
+[ext_resource type="Script" uid="uid://bb1hbrrbsithq" path="res://scripts/runes/rune_tier.gd" id="2_87702"]
+[ext_resource type="Script" uid="uid://b1e73kke4tx1k" path="res://scripts/runes/rune_upgrade.gd" id="3_cg5b7"]
+
+[sub_resource type="Resource" id="Resource_g38l4"]
+script = ExtResource("3_cg5b7")
+id = "1a"
+name = "1a"
+description = "35% increased movement speed when reloading"
+mvmt_speed_modifier = 35
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_87702"]
+script = ExtResource("3_cg5b7")
+id = "1b"
+name = "1b"
+description = "20% increased attack speed for 5 seconds after reloading"
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_r2g5d"]
+script = ExtResource("2_87702")
+options = Array[ExtResource("3_cg5b7")]([SubResource("Resource_g38l4"), SubResource("Resource_87702")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[sub_resource type="Resource" id="Resource_ur7pv"]
+script = ExtResource("3_cg5b7")
+id = "2"
+name = "2"
+description = "When a weapon is unequipped, +1 magazine ammo every 2 seconds."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_cg5b7"]
+script = ExtResource("2_87702")
+options = Array[ExtResource("3_cg5b7")]([SubResource("Resource_ur7pv")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[sub_resource type="Resource" id="Resource_x7lwb"]
+script = ExtResource("3_cg5b7")
+id = "3"
+name = "3"
+description = "10% chance to refill magazine when killing an enemy. When reloading, -50% damage taken."
+metadata/_custom_type_script = "uid://b1e73kke4tx1k"
+
+[sub_resource type="Resource" id="Resource_760r4"]
+script = ExtResource("2_87702")
+options = Array[ExtResource("3_cg5b7")]([SubResource("Resource_x7lwb")])
+metadata/_custom_type_script = "uid://bb1hbrrbsithq"
+
+[resource]
+script = ExtResource("1_r2g5d")
+name = "Ammo Propensity"
+description = "-0.25s Reload Time"
+tiers = Array[ExtResource("2_87702")]([SubResource("Resource_r2g5d"), SubResource("Resource_cg5b7"), SubResource("Resource_760r4")])
+metadata/_custom_type_script = "uid://b036auekdudr2"
